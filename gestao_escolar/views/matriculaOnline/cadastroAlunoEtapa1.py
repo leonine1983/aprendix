@@ -105,6 +105,8 @@ def cadastro_aluno_etapa1(request, nome, mae, cpf):
         messages.success(request, f"Os dados de acesso de {nome_completo.upper()} foram registrados com sucesso. Login: {login} | Senha: {senha}.")
         messages.info(request, f"{nome_completo.upper()} está agora registrado no sistema. Para completar o processo, é necessário realizar a matrícula em uma das séries disponíveis. Acesse a área de Matrícula Online clicando em 'Login Matrícula' e finalize a matrícula.")
 
+        # Autoriza somente esta sessão a ver os dados do cadastro recém-criado.
+        request.session['cadastro_recente_id'] = aluno.id
         return redirect('Gestao_Escolar:cadastro_aluno_etapa1_exibeSenha', aluno_id=aluno.id)
 
     return render(request, 'Escola/matriculaOnline/etapa1.html', {'form': form, 'nomeAluno': nome, 'nomeMae': mae})
