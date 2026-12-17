@@ -29,7 +29,9 @@ class BaseSecretariosView(LoginRequiredMixin, GroupRequiredMixin):
 
     @cached_property
     def configuracao(self):
-        config, _ = ConfiguraPessoal.objects.get_or_create(pk=1)
+        config, _ = ConfiguraPessoal.objects.get_or_create(
+            usuario=self.request.user
+        )
         return config
 
     @cached_property
