@@ -1,0 +1,27 @@
+# Decisões Técnicas
+
+## DT-001 — 17/12/2026 — Documentação sanitizada no repositório público
+- **Contexto:** a skill pede registrar riscos e bugs nos documentos; o `CLAUDE.md` proíbe falhas abertas no repositório público.
+- **Decisão:** os documentos versionados não contêm falhas de segurança abertas, segredos ou dados pessoais; referem "documentação privada". Detalhes de segurança são entregues ao usuário no chat para registro em `claude/pendencias-aprendix.md`.
+- **Alternativas:** registrar tudo no repositório (rejeitada: risco de exposição); não documentar riscos (rejeitada: perde continuidade).
+- **Justificativa:** respeita `CLAUDE.md` e preserva a continuidade. Aprovada pelo usuário.
+- **Consequências:** o agente precisa do documento privado para ver o histórico de segurança completo; se indisponível, refazer o diagnóstico na Etapa 02.
+- **Etapa:** 01.
+
+## DT-002 — 17/12/2026 — Nenhuma alteração de segurança na Etapa 01
+- **Contexto:** o usuário delegou ao agente decidir como tratar itens de segurança sem quebrar o sistema.
+- **Decisão:** a Etapa 01 não altera código nem configuração. Correções de segurança ficam para as Etapas 02 (diagnóstico) e 03 (aplicação), com plano de migração e reversão por item e aprovação antes de aplicar.
+- **Alternativas:** corrigir imediatamente (rejeitada: alguns itens, como rotação de chaves, podem invalidar sessões ou inscrições existentes e exigem coordenação de implantação).
+- **Justificativa:** risco de interromper produção sem diagnóstico completo e sem janela de implantação.
+- **Consequências:** itens críticos conhecidos permanecem abertos até a Etapa 03; recomenda-se tratá-los com prioridade.
+- **Etapa:** 01, 02, 03.
+
+## DT-003 — 17/12/2026 — Ordem das etapas: segurança antes de desempenho e interface
+- **Decisão:** segurança e acesso (02–04) antes de desempenho (06) e templates (07). Etapa 05 agrupa as pendências já públicas de `PENDENCIAS.md`.
+- **Justificativa:** prioridade máxima do projeto é segurança. **Etapa:** todas.
+
+## DT-004 — 17/12/2026 — Baseline em SQLite via variáveis de ambiente
+- **Contexto:** não há credenciais do PostgreSQL no ambiente de análise.
+- **Decisão:** executar o baseline com `DB_SQLITE=True` passando variáveis na linha de comando, sem criar `.env` nem alterar `settings.py`.
+- **Consequências:** testes específicos de PostgreSQL não são cobertos; registrado como teste não executado.
+- **Etapa:** 01.
