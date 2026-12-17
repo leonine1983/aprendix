@@ -1,0 +1,5 @@
+# Ferramentas de desenvolvimento e auditoria (não instalar em produção)
+-r requirements.txt
+bandit==1.9.4
+pip-audit==2.10.1
+ruff==0.17.6
