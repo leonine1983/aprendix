@@ -11,3 +11,11 @@ Não apagar entradas antigas. Cada novo checkpoint é acrescentado ao final.
 - **Commit/branch:** branch `main`; nenhum commit novo.
 - **Sincronização remota:** NÃO REALIZADA. Aguarda autorização do usuário.
 - **Próxima ação:** com autorização, commit e push da documentação; depois iniciar a Etapa 02.
+
+## CP-002 — 17/12/2026
+- **Etapa/subetapa:** Etapa 01 concluída; Etapa 02 (02.1–02.4) executada, em revisão.
+- **Estado antes:** `main` em `d4ead8f`. **Depois:** somente documentos de continuidade alterados.
+- **Testes e resultados:** 10 testes OK (SQLite). Auditorias executadas; resultados na documentação privada.
+- **Commit/branch:** `main`; este registro ainda sem commit.
+- **Sincronização remota:** pendente.
+- **Próxima ação:** revisão do relatório e aprovação do escopo de correção.

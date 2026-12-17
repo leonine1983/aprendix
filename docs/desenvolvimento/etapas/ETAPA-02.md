@@ -25,9 +25,9 @@ Relatório entregue ao usuário no chat para registro na documentação privada;
 Somente leitura. Atualização dos documentos de continuidade.
 
 ## Critérios de aceitação
-- [ ] Cada subetapa analisada com evidência.
-- [ ] Achados classificados por risco e enviados ao usuário.
-- [ ] Repositório sem detalhes de vulnerabilidades abertas.
+- [x] Cada subetapa analisada com evidência.
+- [x] Achados classificados por risco e enviados ao usuário.
+- [x] Repositório sem detalhes de vulnerabilidades abertas.
 
 ## Plano de testes
 `bandit`, `pip-audit`, `check --deploy` (em ambiente de teste).
@@ -36,8 +36,8 @@ Somente leitura. Atualização dos documentos de continuidade.
 Registrar achados no local errado (repositório público).
 
 ## Histórico de execução e checkpoint relacionado
-Sem execução.
+CP-002 (17/12/2026): análise executada; relatório entregue ao usuário.
 
 ## Estado atual e próxima ação
-- **Status:** NÃO INICIADA
-- **Próxima ação:** Aguardar a conclusão das dependências e a aprovação do usuário para iniciar.
+- **Status:** EM TESTES (aguardando revisão do usuário).
+- **Próxima ação:** usuário registra o relatório na documentação privada e decide o escopo da correção.

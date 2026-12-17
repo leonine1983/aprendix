@@ -25,10 +25,10 @@ Nenhuma
 `docs/desenvolvimento/**`, `AGENTS.md`.
 
 ## Critérios de aceitação
-- [ ] Todos os documentos do protocolo existem e refletem o estado real.
-- [ ] Baseline de `check`, `makemigrations --check` e testes registrado com comandos e resultados.
-- [ ] Nenhuma falha de segurança aberta, segredo ou dado pessoal nos documentos.
-- [ ] Commit e push realizados com autorização e confirmados.
+- [x] Todos os documentos do protocolo existem e refletem o estado real.
+- [x] Baseline de `check`, `makemigrations --check` e testes registrado com comandos e resultados.
+- [x] Nenhuma falha de segurança aberta, segredo ou dado pessoal nos documentos.
+- [x] Commit e push realizados com autorização e confirmados.
 
 ## Plano de testes
 Executar `manage.py check`, `makemigrations --check --dry-run` e a suíte dos apps do projeto.
@@ -40,5 +40,5 @@ Documentação divergir do código; vazar detalhes sensíveis em repositório p�
 CP-001 (17/12/2026): estrutura criada e baseline executado.
 
 ## Estado atual e próxima ação
-- **Status:** EM DESENVOLVIMENTO
-- **Próxima ação:** Aguardar autorização do usuário para commit e push da documentação (subetapa 01.4); após o push confirmado, marcar a etapa como CONCLUÍDA.
+- **Status:** CONCLUÍDA (push confirmado em `d4ead8f`).
+- **Próxima ação:** nenhuma.

@@ -5,8 +5,8 @@ Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 17/12/2026.
 
 | Etapa | Nome | Status | Subetapas | Dependências | Checkpoint/Commit |
 |---|---|---|---|---|---|
-| 01 | Base documental e baseline de testes | EM DESENVOLVIMENTO | 01.1 ✔, 01.2 ✔, 01.3 ✔, 01.4 pendente | — | CP-001 / sem commit ainda |
-| 02 | Diagnóstico de segurança detalhado | NÃO INICIADA | 02.1–02.4 | 01 | — |
+| 01 | Base documental e baseline de testes | CONCLUÍDA | 01.1–01.4 ✔ | — | CP-002 / `d4ead8f` |
+| 02 | Diagnóstico de segurança detalhado | EM TESTES | 02.1–02.4 executadas | 01 | CP-002 |
 | 03 | Correções de configuração e segredos | NÃO INICIADA | 03.1–03.3 | 02 + aprovação | — |
 | 04 | Controle de acesso e isolamento de dados | NÃO INICIADA | 04.1–04.3 | 02 | — |
 | 05 | Estáticos, depuração e higiene do repositório | NÃO INICIADA | 05.1–05.4 | 01 | — |
@@ -19,12 +19,15 @@ Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 17/12/2026.
 ## Etapa 01 — Base documental e baseline de testes
 - **Objetivo:** criar a estrutura de continuidade e registrar o baseline real.
 - **Entregáveis:** `docs/desenvolvimento/*`, `AGENTS.md`.
-- **Critérios de aceitação:** ver `etapas/ETAPA-01.md`. Pendente: commit e push autorizados e confirmados.
+- **Critérios de aceitação:** ver `etapas/ETAPA-01.md`. Commit e push confirmados (`d4ead8f`).
 - **Testes e resultados:** `check` sem erros (1 aviso do CKEditor 4); `makemigrations --check`: sem mudanças; 10 testes OK (SQLite). Ver `CHECKPOINT-ATUAL.md`.
-- **Início:** 17/12/2026. **Conclusão:** pendente.
-- **Próxima ação:** aguardar autorização do usuário para commit e push.
+- **Início:** 17/12/2026. **Conclusão:** 17/12/2026.
+- **Próxima ação:** nenhuma.
 
-## Etapas 02 a 10
+## Etapa 02
+Em revisão pelo usuário. Ver `etapas/ETAPA-02.md`.
+
+## Etapas 03 a 10
 Todas `NÃO INICIADA`. Escopo, subetapas, critérios e riscos em `etapas/ETAPA-02.md` a `ETAPA-10.md`. Nenhuma foi executada.
 
 ## Ordem e justificativa
