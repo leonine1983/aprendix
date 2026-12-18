@@ -15,6 +15,7 @@ from .contexto_dados_escolares import get_contexto_escola
 from django.db.models import Count, Q
 from gestao_escolar.views.gestao_turma.faltas.busca_ativa import obter_alunos_risco_evasao
 from core.views.baseSecretarios import BaseSecretariosView
+from .resumo_turmas import resumir_turmas
 
 
 
@@ -155,84 +156,31 @@ class Pagina_inicio(BaseSecretariosView, TemplateView):
         context['totais_vagas_disponiveis_total'] = dados.get("totais_vagas_disponiveis_total", {})
 
         # =====================================================
-        # 9️⃣ Resumo detalhado de matrículas por turma
+        # 9️⃣ Resumo detalhado de matrículas por turma (uma única consulta)
         # =====================================================
-        matriculas_all = []
-        totais_vagas_disponiveis_total = {
-            'total_autistas': 0,
-            'total_masculino': 0,
-            'total_feminino': 0,
-            'total_brancos': 0,
-            'total_pardos': 0,
-            'total_negros': 0,
-            'total_amarelos': 0,
-            'total_indigena': 0,
-            'total_nDeclarados': 0,
-            'total_pp': 0,
-            'total_p': 0,
-            'total_m': 0,
-            'total_g': 0,
-            'total_gg': 0,
-            'total_turmas': 0,
-            'total_vagas': 0,
-            'total_matriculas': 0,
-            'vagas_disponiveis_total': 0,
-        }
-
         turmas = Turmas.objects.filter(escola=escola, ano_letivo=ano)
-        turmas_info = []
-        totais = totais_vagas_disponiveis_total.copy()
-
-        for turma in turmas:
-            # Estatísticas de alunos
-            alunos_especiais = {
-                'autistas': turma.related_matricula_turma.filter(aluno__espectro_autista=True).count(),
-                'masculino': turma.related_matricula_turma.filter(aluno__sexo__nome='Masculino').count(),
-                'feminino': turma.related_matricula_turma.filter(aluno__sexo__nome='Feminino').count(),
-                'brancos': turma.related_matricula_turma.filter(aluno__etnia__nome='Branca').count(),
-                'pardos': turma.related_matricula_turma.filter(aluno__etnia__nome='Parda').count(),
-                'negros': turma.related_matricula_turma.filter(aluno__etnia__nome='Negra').count(),
-                'amarelos': turma.related_matricula_turma.filter(aluno__etnia__nome='Amarela').count(),
-                'indigenas': turma.related_matricula_turma.filter(aluno__etnia__nome='Indigena').count(),
-                'nDeclarados': turma.related_matricula_turma.filter(aluno__etnia__nome='Não declarado').count(),
-                'PP': turma.related_matricula_turma.filter(camisa_tamanho__nome='PP').count(),
-                'P': turma.related_matricula_turma.filter(camisa_tamanho__nome='P').count(),
-                'M': turma.related_matricula_turma.filter(camisa_tamanho__nome='M').count(),
-                'G': turma.related_matricula_turma.filter(camisa_tamanho__nome='G').count(),
-                'GG': turma.related_matricula_turma.filter(camisa_tamanho__nome='GG').count(),
-                'concluida': turma.turma_concluida,
-                
-                
-            }
-
-            # Atualiza totais gerais
-            for k, v in alunos_especiais.items():
-                key = f'total_{k.lower()}' if 'total_' + k.lower() in totais else k.lower()
-                if key in totais:
-                    totais[key] += v
-
-            totais['total_turmas'] += 1
-            totais['total_vagas'] += turma.quantidade_vagas
-            totais['total_matriculas'] += turma.related_matricula_turma.count()
-            totais['vagas_disponiveis_total'] = totais['total_vagas'] - totais['total_matriculas']
-
-            # Adiciona dados da turma
-            turmas_info.append({
-                'nome': turma.nome,
-                'descritivo_turma': turma.descritivo_turma,
-                'matriculas': turma.related_matricula_turma.count(),
-          
-                'quantidade_vagas': turma.quantidade_vagas,
-                'vagas_disponiveis': turma.vagas_disponiveis or turma.quantidade_vagas,
-                **alunos_especiais
-            })
+        turmas_info, totais, total_concluidas = resumir_turmas(turmas)
 
         context["matriculas_all"] = turmas_info
         context["vagas_disponiveis_total"] = totais
-
-        # ✅ Conta quantas turmas já foram concluídas
-        total_concluidas = turmas.filter(turma_concluida=True).count()
         context['total_concluidas'] = total_concluidas
+
+        # =====================================================
+        # 🔟 Indicadores do topo da tela inicial
+        # =====================================================
+        context['indicadores'] = {
+            # alunos que continuam na escola (sem desistentes nem transferidos)
+            'alunos_matriculados': totais['total_ativos'],
+            'turmas': totais['total_turmas'],
+            # profissionais encaminhados à escola no ano letivo selecionado
+            # (mesma regra da lista de encaminhamentos da escola)
+            'profissionais': Encaminhamentos.objects.filter(
+                destino=escola, encaminhamento__ano_contrato_id=ano
+            ).values('encaminhamento__contratado').distinct().count(),
+            # matrículas online ainda não confirmadas nem impugnadas
+            # (impugnada não tem botão de confirmar na tela de análise)
+            'pre_matriculas_a_revisar': matPublica.filter(confirma=False, impugnar=False).count(),
+        }
 
         # Chama a função que retorna o contexto dos alunos em risco
         contexto_risco = obter_alunos_risco_evasao(self.request)

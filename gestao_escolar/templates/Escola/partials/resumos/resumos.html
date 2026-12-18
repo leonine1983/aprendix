@@ -75,21 +75,23 @@
                     {% for turma in matriculas_all %}
                     <tr>
                         <td>{{ turma.nome }} <span class="text-muted">({{ turma.descritivo_turma }})</span></td>
-                        <td>{{ turma.PP }}</td>
-                        <td>{{ turma.P }}</td>
-                        <td>{{ turma.M }}</td>
-                        <td>{{ turma.G }}</td>
-                        <td>{{ turma.GG }}</td>
+                        <td>{{ turma.brancos }}</td>
+                        <td>{{ turma.pardos }}</td>
+                        <td>{{ turma.negros }}</td>
+                        <td>{{ turma.amarelos }}</td>
+                        <td>{{ turma.indigenas }}</td>
+                        <td>{{ turma.nDeclarados }}</td>
                     </tr>
                     {% endfor %}
 
                     <tr class="table-success fw-bold">
                         <td>Total</td>
-                        <td>{{ vagas_disponiveis_total.total_pp }}</td>
-                        <td>{{ vagas_disponiveis_total.total_p }}</td>
-                        <td>{{ vagas_disponiveis_total.total_m }}</td>
-                        <td>{{ vagas_disponiveis_total.total_g }}</td>
-                        <td>{{ vagas_disponiveis_total.total_gg }}</td>
+                        <td>{{ vagas_disponiveis_total.total_brancos }}</td>
+                        <td>{{ vagas_disponiveis_total.total_pardos }}</td>
+                        <td>{{ vagas_disponiveis_total.total_negros }}</td>
+                        <td>{{ vagas_disponiveis_total.total_amarelos }}</td>
+                        <td>{{ vagas_disponiveis_total.total_indigenas }}</td>
+                        <td>{{ vagas_disponiveis_total.total_ndeclarados }}</td>
                     </tr>
                 </tbody>
             </table>

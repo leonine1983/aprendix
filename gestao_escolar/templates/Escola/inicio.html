@@ -305,6 +305,38 @@
         .btn-close-window:active { transform: scale(0.97); }
         .btn-close-window:focus { outline: none; box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.4); }
 
+        /* --- INDICADORES E OCUPAÇÃO (Etapa 07, item 3) --- */
+        .kpi {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-soft);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xs);
+            padding: 0.85rem 1rem;
+            height: 100%;
+            font-family: var(--font-ui);
+        }
+        .kpi-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-secondary); }
+        .kpi-valor {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-primary-dark);
+        }
+        .kpi-alerta { background: #FFF9E6; border-color: #F3E2A6; }
+        .kpi-alerta .kpi-label, .kpi-alerta .kpi-valor { color: #7A4A00; }
+        .ocupacao { display: flex; align-items: center; gap: 0.5rem; min-width: 7.5rem; }
+        .ocupacao-trilho {
+            flex: 1;
+            height: 0.5rem;
+            border-radius: var(--radius-pill);
+            background: var(--color-bg-alt);
+            overflow: hidden;
+        }
+        .ocupacao-barra { height: 100%; background: var(--color-primary); border-radius: var(--radius-pill); }
+        .ocupacao-barra.lotada { background: var(--color-warning); }
+        .ocupacao-valor { font-size: 0.8rem; font-weight: 600; min-width: 2.6rem; text-align: right; }
+
         .escolaEano {
             background: rgba(0,0,0,0.5);
         }
@@ -465,6 +497,34 @@
             </nav>
             <!-- FIM DO NAVBAR -->
 
+            <!-- INDICADORES -->
+            <section class="row g-3 mb-3" aria-label="Indicadores da escola">
+                <div class="col-6 col-lg-3">
+                    <div class="kpi">
+                        <div class="kpi-label">Alunos ativos</div>
+                        <div class="kpi-valor">{{ indicadores.alunos_matriculados }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="kpi">
+                        <div class="kpi-label">Turmas</div>
+                        <div class="kpi-valor">{{ indicadores.turmas }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="kpi">
+                        <div class="kpi-label">Profissionais</div>
+                        <div class="kpi-valor">{{ indicadores.profissionais }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="kpi{% if indicadores.pre_matriculas_a_revisar %} kpi-alerta{% endif %}">
+                        <div class="kpi-label">Pré-matrículas a revisar</div>
+                        <div class="kpi-valor">{{ indicadores.pre_matriculas_a_revisar }}</div>
+                    </div>
+                </div>
+            </section>
+
             <div class="row g-3">
                 <!-- Primeiro Card -->
                 <div class="col-12 col-xl-6">
@@ -478,22 +538,31 @@
                                     <thead>
                                         <tr>
                                             <th>Turmas</th>                                    
-                                            <th>Alunos matriculados</th>
+                                            <th>Matrículas (total)</th>
+                                            <th>Alunos ativos</th>
                                             <th>Concluída</th>
                                             <th>Limite de Vagas</th>
                                             <th>Vagas disponíveis</th>
                                             <th>Autistas</th>
+                                            <th>Ocupação</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {% for turma in matriculas_all %}
                                         <tr>
                                             <td>{{ turma.nome }} <span class="text-uppercase small text-muted">{{ turma.descritivo_turma }}</span></td>
-                                            <td>{{ turma.matriculas }}</td>                                    
+                                            <td>{{ turma.matriculas }}</td>
+                                            <td>{{ turma.ativos }}</td>
                                             <td>{% if turma.concluida %}<i class="fa-solid fa-check text-success"></i>{% endif %}</td>
                                             <td>{{ turma.quantidade_vagas }}</td>
                                             <td>{{ turma.vagas_disponiveis }}</td>
                                             <td>{{ turma.autistas }}</td>
+                                            <td>
+                                                <div class="ocupacao">
+                                                    <div class="ocupacao-trilho" aria-hidden="true"><div class="ocupacao-barra{% if turma.ocupacao >= 100 %} lotada{% endif %}" style="width: {% if turma.ocupacao > 100 %}100{% else %}{{ turma.ocupacao }}{% endif %}%"></div></div>
+                                                    <span class="ocupacao-valor">{{ turma.ocupacao }}%</span>
+                                                </div>
+                                            </td>
                                         </tr>
                                         {% endfor %}
                                         
@@ -501,10 +570,12 @@
                                         <tr class="bg-success-subtle text-black fw-bold">
                                             <td>Total</td>
                                             <td>{{ vagas_disponiveis_total.total_matriculas }}</td>
+                                            <td>{{ vagas_disponiveis_total.total_ativos }}</td>
                                             <td>{{ total_concluidas }}</td>
                                             <td>{{ vagas_disponiveis_total.total_vagas }}</td>
                                             <td>{{ vagas_disponiveis_total.vagas_disponiveis_total }}</td>
                                             <td>{{ vagas_disponiveis_total.total_autistas }}</td>
+                                            <td>{{ vagas_disponiveis_total.ocupacao_total }}%</td>
                                         </tr>
                                     </tbody>
                                 </table>
