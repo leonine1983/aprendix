@@ -14,74 +14,78 @@
     <style>
         .anime-h { height: 5rem !important; }
         
-        /* --- NAVBAR MODERNO --- */
+        /* --- BARRA DE FUNÇÕES (Etapa 07, item 2) ---
+           Usa os tokens de base_templates/gestao_escolar/template.html. */
         .navbar-custom {
-            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-            border-bottom: 3px solid #0078d4;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 12px rgba(0, 120, 212, 0.08);
-            padding: 0.5rem 1rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-soft);
+            border-bottom: 3px solid var(--color-primary);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xs);
+            padding: 0.35rem 0.75rem;
+            font-family: var(--font-ui);
+        }
+
+        .navbar-custom .navbar-toggler {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            color: var(--color-primary-dark);
+            border-radius: var(--radius-sm);
         }
 
         .navbar-custom .nav-link {
-            color: #495057;
+            color: var(--color-text-secondary);
             font-weight: 600;
             font-size: 0.85rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: var(--radius-sm);
             min-width: 110px;
+            min-height: 44px;
             text-align: center;
+            transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
         }
+
+        .navbar-custom .nav-link > svg { fill: var(--color-primary); }
 
         .navbar-custom .nav-link:hover,
         .navbar-custom .nav-link.show {
-            color: #0078d4;
-            background-color: rgba(0, 120, 212, 0.08);
-            transform: translateY(-2px);
+            color: var(--color-primary-dark);
+            background-color: var(--color-hover);
         }
 
         .navbar-custom .dropdown-menu {
-            border: 1px solid rgba(0,0,0,0.05);
-            border-radius: 0.75rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-            padding: 0.5rem;
-            margin-top: 0.5rem !important;
-            animation: fadeInDropdown 0.25s ease-out;
-        }
-
-        @keyframes fadeInDropdown {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            border: 1px solid var(--color-border-soft);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            padding: 0.35rem;
+            margin-top: 0.35rem !important;
         }
 
         .navbar-custom .dropdown-item {
-            border-radius: 0.5rem;
-            padding: 0.6rem 1rem;
-            font-size: 0.9rem;
-            color: #343a40;
-            transition: all 0.2s ease;
             display: flex;
             align-items: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            color: var(--color-text);
+            transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
         }
 
-        .navbar-custom .dropdown-item:hover {
-            background-color: #e9ecef;
-            color: #0078d4;
-            padding-left: 1.25rem;
+        .navbar-custom .dropdown-item:hover,
+        .navbar-custom .dropdown-item:focus-visible {
+            background-color: var(--color-hover);
+            color: var(--color-primary-dark);
         }
 
-        .navbar-custom .dropdown-item svg {
-            transition: transform 0.2s ease;
-        }
-
-        .navbar-custom .dropdown-item:hover svg {
-            transform: scale(1.15);
-        }
+        .navbar-custom .dropdown-item.disabled { color: var(--color-text-muted); }
+        .navbar-custom .dropdown-item svg { fill: var(--color-primary); }
 
         @media (max-width: 991.98px) {
             .navbar-custom .nav-link {
                 padding: 0.75rem 1rem;
-                border-bottom: 1px solid #e9ecef;
+                border-bottom: 1px solid var(--color-border-soft);
+                border-radius: 0;
                 text-align: start;
                 flex-direction: row;
                 gap: 10px;
@@ -91,12 +95,9 @@
             }
             .navbar-custom .dropdown-menu {
                 box-shadow: none;
-                border: 1px solid #e9ecef;
+                border: 1px solid var(--color-border-soft);
                 margin-top: 0 !important;
-                background-color: #f8f9fa;
-            }
-            .navbar-custom .dropdown-item:hover {
-                padding-left: 1rem;
+                background-color: var(--color-bg-alt);
             }
         }
 
@@ -323,11 +324,11 @@
         <div class="rounded-3 bg-body-tertiary p-3 mb-4 shadow-sm">
             
             <!-- NAVBAR MODERNO COM SVG -->
-            <nav class="navbar navbar-expand-lg navbar-custom mb-3">
+            <nav class="navbar navbar-expand-lg navbar-custom mb-3" aria-label="Funções da escola">
                 <div class="container-fluid">
-                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir ou fechar as funções da escola">
                         <span class="navbar-toggler-icon"></span>
-                        <span class="ms-2 fw-semibold text-primary">Menu</span>
+                        <span class="ms-2 fw-semibold">Funções</span>
                     </button>
                     
                     <div class="collapse navbar-collapse" id="mainNavbar">
