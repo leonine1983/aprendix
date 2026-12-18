@@ -50,20 +50,20 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 
 ## Ordem sugerida de implementação (cada item exige autorização)
 1. ✔ Resolver os links com problema da barra de funções (concluído em `97f927a`, 18/12/2026; "Série", "Grau/Nível Escolar" e "Tipo de Remanejamentos" ficam desativados com o selo "em breve" até a criação das telas, registrada em `PENDENCIAS.md`).
-2. CSS e estrutura da barra de funções em `inicio.html`, sem remover itens.
+2. ✔ CSS e estrutura da barra de funções em `inicio.html`, sem remover itens (commitado em `66456cf`, 18/12/2026; validação visual em 360 px, tablet e desktop ainda pendente).
 3. Indicadores (consultas agregadas na view, sem N+1) e tabela de turmas.
 4. CSS de impressão e botão "Imprimir".
 5. Brasão (modelo, migration, upload seguro, template).
 6. Revisão dos demais blocos de `inicio.html` (cards com cabeçalho `bg-info`, tabelas `table-bordered`, contraste) em itens separados.
 
 ## Prompt de retomada
-"Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). O item 1 da ordem sugerida (links da barra de funções) já está no código (`97f927a`). Comece pelo item 2: analise `gestao_escolar/templates/Escola/inicio.html` e a base `base_templates/gestao_escolar/template.html`, mostre o diff antes de qualquer alteração e aguarde minha autorização para commit e push. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
+"Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). Os itens 1 (`97f927a`) e 2 (`66456cf`) da ordem sugerida já estão no código; a validação visual do item 2 (360 px, tablet e desktop) está pendente. Comece pelo item 3: analise a view e o template da tela inicial (`gestao_escolar/templates/Escola/inicio.html`) e a base `base_templates/gestao_escolar/template.html`, mostre o diff antes de qualquer alteração e aguarde minha autorização para commit e push. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
 
 ## Histórico de execução e checkpoint relacionado
 - 18/12/2026: protótipo criado e aprovado.
 - 18/12/2026: item 1 concluído em `97f927a` (4 linhas em `Escola/inicio.html`).
-- 18/12/2026: item 2 preparado em cópia local (diff aguardando autorização); `check` e 10 testes OK em SQLite.
+- 18/12/2026: item 2 testado em cópia local (`check` e 10 testes OK em SQLite) e commitado em `66456cf` (`Escola/inicio.html`, +49/−48). Testes não reexecutados sobre a `main` após o commit; verificação visual pendente.
 
 ## Estado atual e próxima ação
-- **Status:** EM DESENVOLVIMENTO (item 1 concluído; item 2 aguardando autorização)
-- **Próxima ação:** aprovar o diff do item 2 e autorizar commit e push.
+- **Status:** EM DESENVOLVIMENTO (itens 1 e 2 concluídos; item 2 aguardando validação visual)
+- **Próxima ação:** validar visualmente o item 2; depois analisar o item 3 e mostrar o diff antes de qualquer commit.
