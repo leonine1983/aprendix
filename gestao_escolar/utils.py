@@ -1,6 +1,4 @@
 # utils.py
-import plotly.express as px
-import plotly.io as pio
 from rh.models import Escola, Decreto  # Ajuste conforme necessário
 
 # utils.py

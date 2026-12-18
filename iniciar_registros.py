@@ -34,6 +34,19 @@ def gerar_chaves_vapid():
 
     print("\n──── 🔐 VAPID ────")
 
+    from django.conf import settings
+    if getattr(settings, "VAPID_PRIVATE_KEY", "") and getattr(settings, "VAPID_PUBLIC_KEY", ""):
+        print("Chaves VAPID já configuradas no ambiente — pulando geração.")
+        return
+
+    if not settings.DEBUG:
+        print(
+            "⚠️  VAPID_PRIVATE_KEY / VAPID_PUBLIC_KEY não definidas no ambiente.\n"
+            "   Em produção as chaves não são geradas automaticamente: defina as variáveis.\n"
+            "   Notificações push ficam desativadas até lá."
+        )
+        return
+
     # ── já existem? ──────────────────────────────────────────────
     if os.path.exists(PRIVATE_PEM) and os.path.exists(PUBLIC_TXT):
         print("Chaves VAPID já existem — pulando geração.")

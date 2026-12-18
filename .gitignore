@@ -166,3 +166,9 @@ cython_debug/
 staticfiles/
 ../staticfiles/
 
+# Chaves e segredos (nunca versionar)
+*.pem
+*.key
+vapid_private.pem
+vapid_public.txt
+db.sqlite3.bak

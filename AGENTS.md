@@ -21,7 +21,7 @@ Instruções para agentes (Claude, Codex ou outros). O repositório é **públic
 ## Execução dos testes (sem PostgreSQL)
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-DEBUG=True DB_SQLITE=True CSRF_TRUSTED_ORIGINS=http://localhost ALLOWED_HOSTS=localhost \
+SECRET_KEY=chave-apenas-para-testes DEBUG=True DB_SQLITE=True CSRF_TRUSTED_ORIGINS=http://localhost ALLOWED_HOSTS=localhost \
   .venv/bin/python manage.py test core gestao_escolar admin_acessos rh modulo_aluno \
   modulo_professor modulo_coordenacao modulo_atividadesPedagogicas merendaEscolar \
   docsGestao_Escolar arquitetura

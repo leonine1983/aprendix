@@ -8,7 +8,6 @@ import re
 from django.core.exceptions import ValidationError   
 from django.contrib import messages     
 from django import forms
-from maskpass import askpass
 
 
 choices = {

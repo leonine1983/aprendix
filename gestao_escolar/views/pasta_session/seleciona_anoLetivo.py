@@ -5,8 +5,6 @@ from gestao_escolar.models import AnoLetivo
 from rh.models import Escola, Decreto
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-import plotly.express as px
-import plotly.io as pio
 from gestao_escolar.utils import processar_dados
 
 

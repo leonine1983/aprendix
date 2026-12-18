@@ -151,7 +151,6 @@ urlpatterns = [
 
 
     # Ferramentas
-    # path('image-to-doc/', Image_to_doc, name='image_to_doc'),
 
     # QR_code
     path('gestao_escolar/Criar_Qrcode/', Create_QrCode, name="GE_QrCode"),       

@@ -8,12 +8,12 @@ from decouple import config, Csv
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-#SECRET_KEY = config('SECRET_KEY')
-SECRET_KEY = "django-insecure-u7afypyeioy$6!z7+0_n9nhoj^zd4l=1$i5tewe7%v4llfr#9^"
+# Obrigatória: defina SECRET_KEY no ambiente (nunca no código nem no repositório).
+SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG',  cast=bool)
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv(), default='*')
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv())
 CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', cast=Csv())
 
 # Application definition
@@ -272,13 +272,15 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 
 
 
-# Substitua o bloco VAPID fixo atual por isto:
-
+# Chaves VAPID (Web Push): definidas somente por variáveis de ambiente.
+# Em desenvolvimento (DEBUG=True) aceita arquivos locais ignorados pelo Git
+# (vapid_private.pem / vapid_public.txt), gerados por iniciar_registros.py.
 _vapid_pem = BASE_DIR / "vapid_private.pem"
 _vapid_pub = BASE_DIR / "vapid_public.txt"
+_vapid_local = DEBUG and _vapid_pem.exists() and _vapid_pub.exists()
 
-VAPID_PRIVATE_KEY = config("VAPID_PRIVATE_KEY", default=str(_vapid_pem) if _vapid_pem.exists() else "")
-VAPID_PUBLIC_KEY  = config("VAPID_PUBLIC_KEY",  default=_vapid_pub.read_text().strip() if _vapid_pub.exists() else "")
+VAPID_PRIVATE_KEY = config("VAPID_PRIVATE_KEY", default=str(_vapid_pem) if _vapid_local else "")
+VAPID_PUBLIC_KEY  = config("VAPID_PUBLIC_KEY",  default=_vapid_pub.read_text().strip() if _vapid_local else "")
 VAPID_CLAIMS      = {"sub": f"mailto:{config('VAPID_CLAIMS_EMAIL', default='admin@prefeitura.gov.br')}"}
 
 PUSH_ICON_DEFAULT  = config("PUSH_ICON_DEFAULT",  default="/static/img/icon-192.png")
