@@ -10,7 +10,7 @@ Ajustes incrementais em componentes compartilhados, retrato e paisagem em celula
 Reformulação visual abrangente sem aprovação.
 
 ## Pré-requisitos
-Etapas 05 e 06
+Etapas 05 e 06 (previstas no plano). O usuário escolheu iniciar pela Etapa 07; ver DT-005.
 
 ## Subetapas
 - 07.1 Inventário de componentes e problemas
@@ -35,9 +35,33 @@ Verificação visual em larguras de celular, tablet e desktop; testes de regress
 ## Riscos e dependências
 Quebrar telas dependentes de CSS compartilhado.
 
+## Decisões aprovadas em 18/12/2026
+Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas de design no projeto do Claude (link privado, fora do repositório). Mostra "antes" (aproximação do código atual), "depois: computador" e "depois: celular". Dados do protótipo são fictícios.
+1. A **barra de funções** substitui a barra azul interna (`navbar-custom`) de `Escola/inicio.html`, mantendo todos os itens e as mesmas rotas. No celular vira um botão "Funções".
+2. Menu lateral e topo seguem a base `base_templates/gestao_escolar/template.html` (verde `#16A34A`/`#0F7C38`, Inter e Poppins). Botão primário com texto branco usa `#0F7C38` (contraste 5,3:1; `#16A34A` falha o AA com 3,3:1).
+3. **Indicadores no topo** (alunos matriculados, turmas, profissionais, pré-matrículas a revisar) entram na tela inicial. Exigem consultas ao banco: é adição de código, deve ser mostrada em diff antes.
+4. Atalhos rápidos: Novo aluno, Nova turma, Matricular. "Criar usuário" fica só na barra de funções.
+5. Tabela "Turmas e alunos matriculados" com barra de ocupação e linha de total.
+6. **Espaço para o brasão** ao lado do nome da escola. No sistema real depende de campo novo em `Escola` e upload seguro de imagem (validar tipo e tamanho).
+7. **Impressão** da tela inicial: botão "Imprimir"; ao imprimir somem menu lateral, barra de funções, topo e atalhos; rodapé "Emitido em {data}".
+8. Mobile First: menu lateral vira gaveta abaixo de 992 px; verificado em 390 px.
+9. Implementar em **commits pequenos**, começando por `Escola/inicio.html` e pela base compartilhada, **mostrando o diff antes de cada commit**. Preservar rotas, permissões e funcionalidades existentes.
+10. **Deploy só depois** de os layouts dos templates estarem aprovados.
+
+## Ordem sugerida de implementação (cada item exige autorização)
+1. Resolver os links com problema da barra de funções (ver `PENDENCIAS.md`).
+2. CSS e estrutura da barra de funções em `inicio.html`, sem remover itens.
+3. Indicadores (consultas agregadas na view, sem N+1) e tabela de turmas.
+4. CSS de impressão e botão "Imprimir".
+5. Brasão (modelo, migration, upload seguro, template).
+6. Revisão dos demais blocos de `inicio.html` (cards com cabeçalho `bg-info`, tabelas `table-bordered`, contraste) em itens separados.
+
+## Prompt de retomada
+"Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). Nenhum código da Etapa 07 foi implementado. Comece pela subetapa 1 da ordem sugerida: analise `gestao_escolar/templates/Escola/inicio.html`, mostre o plano e o diff antes de qualquer alteração e aguarde minha autorização. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
+
 ## Histórico de execução e checkpoint relacionado
-Sem execução.
+18/12/2026: protótipo criado e aprovado. Sem alteração de código no repositório.
 
 ## Estado atual e próxima ação
-- **Status:** NÃO INICIADA
-- **Próxima ação:** Aguardar a conclusão das dependências e a aprovação do usuário para iniciar.
+- **Status:** EM PLANEJAMENTO (protótipo aprovado; implementação não iniciada)
+- **Próxima ação:** analisar `Escola/inicio.html`, apresentar o plano da subetapa 1 e aguardar autorização.

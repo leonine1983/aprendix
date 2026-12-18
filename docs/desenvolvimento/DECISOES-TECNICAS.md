@@ -25,3 +25,15 @@
 - **Decisão:** executar o baseline com `DB_SQLITE=True` passando variáveis na linha de comando, sem criar `.env` nem alterar `settings.py`.
 - **Consequências:** testes específicos de PostgreSQL não são cobertos; registrado como teste não executado.
 - **Etapa:** 01.
+
+## DT-005 — 18/12/2026 — Etapa 07 antes das Etapas 05 e 06
+- **Contexto:** o usuário quis ver como o design do sistema melhoraria e escolheu a Etapa 07.
+- **Decisão:** iniciar a Etapa 07 pela tela inicial da escola, com protótipo antes de qualquer código. Etapas 04 a 06 continuam pendentes. Deploy só após aprovação dos layouts.
+- **Alternativas:** seguir a ordem do plano (rejeitada pelo usuário).
+- **Consequências:** a Etapa 06 (desempenho) fica depois; indicadores novos devem usar consultas agregadas para não piorar a página `Escola/`.
+- **Etapa:** 07.
+
+## DT-006 — 18/12/2026 — Design da tela inicial aprovado
+- **Decisão:** adotar a barra de funções, os indicadores, o espaço do brasão e a impressão descritos em `etapas/ETAPA-07.md`, reutilizando os tokens do `template.html` da gestão escolar.
+- **Justificativa:** protótipo aprovado pelo usuário em 18/12/2026. Implementação incremental, com diff mostrado antes de cada commit.
+- **Etapa:** 07.

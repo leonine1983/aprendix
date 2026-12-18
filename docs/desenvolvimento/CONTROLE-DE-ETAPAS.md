@@ -1,7 +1,7 @@
 # Controle de Etapas
 
 Estados permitidos: `NÃO INICIADA`, `EM PLANEJAMENTO`, `EM DESENVOLVIMENTO`, `EM TESTES`, `BLOQUEADA`, `CONCLUÍDA`.
-Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 17/12/2026.
+Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 18/12/2026.
 
 | Etapa | Nome | Status | Subetapas | Dependências | Checkpoint/Commit |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@ Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 17/12/2026.
 | 04 | Controle de acesso e isolamento de dados | NÃO INICIADA | 04.1–04.3 | 02 | — |
 | 05 | Estáticos, depuração e higiene do repositório | NÃO INICIADA | 05.1–05.4 | 01 | — |
 | 06 | Desempenho de páginas e consultas | NÃO INICIADA | 06.1–06.3 | 01, 04 | — |
-| 07 | Templates responsivos e acessibilidade | NÃO INICIADA | 07.1–07.4 | 05, 06 | — |
+| 07 | Templates responsivos e acessibilidade | EM PLANEJAMENTO | 07.1–07.4 | 05, 06 (dispensadas pelo usuário, ver DT-005) | Protótipo aprovado em 18/12/2026; sem código |
 | 08 | Cobertura de testes dos módulos | NÃO INICIADA | 08.1–08.3 | 04, 05 | — |
 | 09 | Qualidade de código e dependências | NÃO INICIADA | 09.1–09.3 | 08 | — |
 | 10 | Consolidação, deploy e relatório final | NÃO INICIADA | 10.1–10.3 | 01–09 | — |
@@ -30,8 +30,11 @@ Em revisão pelo usuário. Ver `etapas/ETAPA-02.md`.
 ## Etapa 03
 Correções de configuração aplicadas e testadas em SQLite; falta validar a implantação. Ver `etapas/ETAPA-03.md`.
 
-## Etapas 04 a 10
-Todas `NÃO INICIADA`. Escopo, subetapas, critérios e riscos em `etapas/ETAPA-04.md` a `ETAPA-10.md`. Nenhuma foi executada.
+## Etapa 07
+Protótipo da tela inicial da escola aprovado pelo usuário; implementação ainda não iniciada. Ver `etapas/ETAPA-07.md` e DT-005/DT-006.
+
+## Etapas 04 a 06 e 08 a 10
+Todas `NÃO INICIADA`. Escopo, subetapas, critérios e riscos em `etapas/ETAPA-04.md` a `ETAPA-10.md` (exceto a 07). Nenhuma foi executada.
 
 ## Ordem e justificativa
 Segurança (02–04) antes de desempenho e interface (06–07), conforme a prioridade do projeto. Etapa 05 reúne as pendências de `PENDENCIAS.md`.
