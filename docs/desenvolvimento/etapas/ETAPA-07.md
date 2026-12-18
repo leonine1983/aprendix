@@ -49,7 +49,7 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 10. **Deploy só depois** de os layouts dos templates estarem aprovados.
 
 ## Ordem sugerida de implementação (cada item exige autorização)
-1. Resolver os links com problema da barra de funções (ver `PENDENCIAS.md`).
+1. ✔ Resolver os links com problema da barra de funções (concluído em `97f927a`, 18/12/2026; "Série", "Grau/Nível Escolar" e "Tipo de Remanejamentos" ficam desativados com o selo "em breve" até a criação das telas, registrada em `PENDENCIAS.md`).
 2. CSS e estrutura da barra de funções em `inicio.html`, sem remover itens.
 3. Indicadores (consultas agregadas na view, sem N+1) e tabela de turmas.
 4. CSS de impressão e botão "Imprimir".
@@ -57,11 +57,13 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 6. Revisão dos demais blocos de `inicio.html` (cards com cabeçalho `bg-info`, tabelas `table-bordered`, contraste) em itens separados.
 
 ## Prompt de retomada
-"Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). Nenhum código da Etapa 07 foi implementado. Comece pela subetapa 1 da ordem sugerida: analise `gestao_escolar/templates/Escola/inicio.html`, mostre o plano e o diff antes de qualquer alteração e aguarde minha autorização. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
+"Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). O item 1 da ordem sugerida (links da barra de funções) já está no código (`97f927a`). Comece pelo item 2: analise `gestao_escolar/templates/Escola/inicio.html` e a base `base_templates/gestao_escolar/template.html`, mostre o diff antes de qualquer alteração e aguarde minha autorização para commit e push. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
 
 ## Histórico de execução e checkpoint relacionado
-18/12/2026: protótipo criado e aprovado. Sem alteração de código no repositório.
+- 18/12/2026: protótipo criado e aprovado.
+- 18/12/2026: item 1 concluído em `97f927a` (4 linhas em `Escola/inicio.html`).
+- 18/12/2026: item 2 preparado em cópia local (diff aguardando autorização); `check` e 10 testes OK em SQLite.
 
 ## Estado atual e próxima ação
-- **Status:** EM PLANEJAMENTO (protótipo aprovado; implementação não iniciada)
-- **Próxima ação:** analisar `Escola/inicio.html`, apresentar o plano da subetapa 1 e aguardar autorização.
+- **Status:** EM DESENVOLVIMENTO (item 1 concluído; item 2 aguardando autorização)
+- **Próxima ação:** aprovar o diff do item 2 e autorizar commit e push.
