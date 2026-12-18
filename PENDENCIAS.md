@@ -6,6 +6,6 @@ Atualizado em 17/12/2026. Os itens abaixo ainda não foram implementados; todos 
 - [ ] Corrigir arquivos estáticos com erro 404 (fontes do Font Awesome e `media_print.css`).
 - [ ] Remover mensagens `print` de depuração.
 - [ ] Ajustar `test_db_env.py`, que interrompe a suíte completa sem as variáveis do PostgreSQL.
-- [ ] Revisar o link para a rota `image_to_doc` em `seleciona_qrCode.html` (rota inexistente; a confirmar).
+- [ ] Revisar `seleciona_qrCode.html`: a função de impressão é chamada ao carregar a página e o endereço do SIEWEB está fixo no template.
 
 Há outros itens registrados na documentação privada do projeto.
