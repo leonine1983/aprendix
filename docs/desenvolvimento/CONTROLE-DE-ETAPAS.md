@@ -7,7 +7,7 @@ Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 17/12/2026.
 |---|---|---|---|---|---|
 | 01 | Base documental e baseline de testes | CONCLUÍDA | 01.1–01.4 ✔ | — | CP-002 / `d4ead8f` |
 | 02 | Diagnóstico de segurança detalhado | EM TESTES | 02.1–02.4 executadas | 01 | CP-002 |
-| 03 | Correções de configuração e segredos | NÃO INICIADA | 03.1–03.3 | 02 + aprovação | — |
+| 03 | Correções de configuração e segredos | EM TESTES | 03.1–03.2 ✔; 03.3 parcial | 02 + aprovação | `9ec0088` |
 | 04 | Controle de acesso e isolamento de dados | NÃO INICIADA | 04.1–04.3 | 02 | — |
 | 05 | Estáticos, depuração e higiene do repositório | NÃO INICIADA | 05.1–05.4 | 01 | — |
 | 06 | Desempenho de páginas e consultas | NÃO INICIADA | 06.1–06.3 | 01, 04 | — |
@@ -27,8 +27,11 @@ Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 17/12/2026.
 ## Etapa 02
 Em revisão pelo usuário. Ver `etapas/ETAPA-02.md`.
 
-## Etapas 03 a 10
-Todas `NÃO INICIADA`. Escopo, subetapas, critérios e riscos em `etapas/ETAPA-02.md` a `ETAPA-10.md`. Nenhuma foi executada.
+## Etapa 03
+Correções de configuração aplicadas e testadas em SQLite; falta validar a implantação. Ver `etapas/ETAPA-03.md`.
+
+## Etapas 04 a 10
+Todas `NÃO INICIADA`. Escopo, subetapas, critérios e riscos em `etapas/ETAPA-04.md` a `ETAPA-10.md`. Nenhuma foi executada.
 
 ## Ordem e justificativa
 Segurança (02–04) antes de desempenho e interface (06–07), conforme a prioridade do projeto. Etapa 05 reúne as pendências de `PENDENCIAS.md`.

@@ -24,7 +24,7 @@ Configuração endurecida, com procedimento de implantação documentado.
 A definir após a Etapa 02 (provável: `sme/settings.py`, documentação de deploy).
 
 ## Critérios de aceitação
-- [ ] Cada item aprovado aplicado e testado.
+- [x] Cada item aprovado aplicado e testado (SQLite).
 - [ ] Procedimento de implantação e reversão documentado.
 - [ ] Nenhuma regressão na suíte.
 
@@ -35,8 +35,9 @@ Suíte completa, `check --deploy`, teste manual de login e funcionalidades afeta
 Interromper o acesso de usuários ou invalidar sessões e inscrições existentes se aplicado sem coordenação.
 
 ## Histórico de execução e checkpoint relacionado
-Sem execução.
+- 17/12/2026, commit `9ec0088`: `SECRET_KEY` e `ALLOWED_HOSTS` passam a vir do ambiente, sem valor padrão; chaves VAPID somente por variáveis de ambiente (arquivos locais só com `DEBUG=True`); `iniciar_registros.py` não gera chaves em produção; arquivos de chaves e backups fora do controle de versão (`.gitignore`); remoção de código morto (`push_utils.py`, conversão de imagem para docx) e de dependências sem uso (`django-filter`, `pandas`, `numpy`, `python-docx`, `pytesseract`, `maskpass`).
+- Testes: `check` sem erros (1 aviso do CKEditor 4); 10 testes OK (SQLite).
 
 ## Estado atual e próxima ação
-- **Status:** NÃO INICIADA
-- **Próxima ação:** Aguardar a conclusão das dependências e a aprovação do usuário para iniciar.
+- **Status:** EM TESTES
+- **Próxima ação:** validar a implantação no ambiente de produção (variáveis de ambiente definidas, login e notificações) e documentar o procedimento de implantação e reversão.
