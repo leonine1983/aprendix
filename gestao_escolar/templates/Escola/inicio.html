@@ -344,9 +344,9 @@
                                 <ul class="dropdown-menu shadow-lg border-0" aria-labelledby="navbarDropdownParametros">
                                     <li><a class="dropdown-item" href="{% if request.session.escola_nome_query.prefeitura.id %}{% url 'Gestao_Escolar:PrefeituraEditar' request.session.escola_nome_query.prefeitura.id %}{% endif %}">Prefeitura</a></li>
                                     <li><a class="dropdown-item" href="{% url 'Gestao_Escolar:cria_ano' %}">Ano Letivo</a></li>          
-                                    <li><a class="dropdown-item" href="#">Série</a></li>
-                                    <li><a class="dropdown-item" href="#">Grau/Nível Escolar</a></li>
-                                    <li><a class="dropdown-item" href="#">Tipo de Remanejamentos</a></li>
+                                    <li><span class="dropdown-item disabled" aria-disabled="true">Série <span class="badge text-bg-secondary ms-auto">em breve</span></span></li>
+                                    <li><span class="dropdown-item disabled" aria-disabled="true">Grau/Nível Escolar <span class="badge text-bg-secondary ms-auto">em breve</span></span></li>
+                                    <li><span class="dropdown-item disabled" aria-disabled="true">Tipo de Remanejamentos <span class="badge text-bg-secondary ms-auto">em breve</span></span></li>
                                     <li><a class="dropdown-item" href="{% url 'Gestao_Escolar:GE_Disciplina_create' %}">Disciplinas</a></li>
                                 </ul>
                             </li>
@@ -391,7 +391,7 @@
                                     <span>Localização</span>
                                 </a>
                                 <ul class="dropdown-menu shadow-lg border-0" aria-labelledby="navbarDropdownLocalizacao">
-                                    <li><a class="dropdown-item" href='{% url "Gestao_Escolar:bairro-create" %}'>Cidade</a></li>
+                                    <li><a class="dropdown-item" href='{% url "Gestao_Escolar:cidade-create" %}'>Cidade</a></li>
                                     <li><a class="dropdown-item" href='{% url "Gestao_Escolar:bairro-create" %}'>Bairros</a></li>
                                 </ul>
                             </li>
