@@ -11,7 +11,7 @@ from django.urls import reverse_lazy
 
 class Seleciona_anoLetivo(LoginRequiredMixin, ListView):
     model = AnoLetivo
-    template_name = 'Escola/paginas/seleciona_anoLetivo.html'
+    template_name = 'Escola/inicio.html'
     context_object_name = 'anoLetivo'
         
 
@@ -21,6 +21,7 @@ class Seleciona_anoLetivo(LoginRequiredMixin, ListView):
         context['titulo_page'] = 'Selecione o ano letivo'          
         context['svg'] = svg 
         context['now'] = datetime.now()        
+        context['conteudo_page'] = 'Ano Letivo'          
         
         context['page_ajuda'] = "<div class='m-2'>\
                                     <p>Oi! Precisa de ajuda <i class='fa-duotone fa-solid fa-message-question fs-2'></i></p>\

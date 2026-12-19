@@ -15,7 +15,7 @@ from core.views.baseSecretarios import BaseSecretariosView
 
 class ListView_Escola(BaseSecretariosView, TemplateView):
     model = Escola
-    template_name = 'Escola/paginas/seleciona_escola.html'
+    template_name = 'Escola/inicio.html'
     context_object_name = 'escolas'
 
     def get_context_data(self, **kwargs):
@@ -36,6 +36,7 @@ class ListView_Escola(BaseSecretariosView, TemplateView):
 
         context['titulo_page'] = 'Selecione uma escola'
         context['now'] = datetime.now()
+        context['conteudo_page'] = 'Nome das Escolas'
         context['help'] = 'Nome das Escolas'
         context['page_ajuda'] = (
             "<div class='m-2'>"

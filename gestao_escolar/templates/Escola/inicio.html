@@ -688,7 +688,13 @@
             {% include 'Escola/partials/ano/cria_ano.html' %}
         {% endif %}
         
+        {% if conteudo_page == 'Nome das Escolas' %}
+            {% include 'Escola/partials/seleciona_escola.html' %}
+        {% endif %}
         
+        {% if conteudo_page == 'Ano Letivo' %}
+            {% include 'Escola/partials/seleciona_anoLetivo.html' %}
+        {% endif %}
 
         {% if conteudo_page == 'prefeituraUdate' %}
             {% include 'Escola/partials/prefeitura/PrefeituraUpdate.html' %}
