@@ -16,6 +16,7 @@ from django.db.models import Count, Q
 from gestao_escolar.views.gestao_turma.faltas.busca_ativa import obter_alunos_risco_evasao
 from core.views.baseSecretarios import BaseSecretariosView
 from .resumo_turmas import resumir_turmas
+from .profissionais import contar_profissionais
 
 
 
@@ -172,11 +173,9 @@ class Pagina_inicio(BaseSecretariosView, TemplateView):
             # alunos que continuam na escola (sem desistentes nem transferidos)
             'alunos_matriculados': totais['total_ativos'],
             'turmas': totais['total_turmas'],
-            # profissionais encaminhados à escola no ano letivo selecionado
-            # (mesma regra da lista de encaminhamentos da escola)
-            'profissionais': Encaminhamentos.objects.filter(
-                destino=escola, encaminhamento__ano_contrato_id=ano
-            ).values('encaminhamento__contratado').distinct().count(),
+            # pessoas com encaminhamento ou decreto ativo na escola, no ano letivo
+            # selecionado (a mesma pessoa conta uma vez)
+            'profissionais': contar_profissionais(escola, ano),
             # matrículas online ainda não confirmadas nem impugnadas
             # (impugnada não tem botão de confirmar na tela de análise)
             'pre_matriculas_a_revisar': matPublica.filter(confirma=False, impugnar=False).count(),

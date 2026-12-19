@@ -101,6 +101,13 @@
             }
         }
 
+        /* --- CABEÇALHO DOS CARDS DA TELA INICIAL (contraste AA) --- */
+        .card-header-painel {
+            background: var(--color-bg-alt);
+            color: var(--color-text);
+            border-bottom: 1px solid var(--color-border-soft);
+        }
+
         /* --- ESTILOS DO BOTÃO E MODAL DE BUSCA ATIVA --- */
         .table-risco tr[data-cor="par"] { background-color: #f5b3b3ff; }
         .table-risco tr[data-cor="impar"] { background-color: #e0e0e0; }
@@ -115,17 +122,17 @@
             width: 100%;
             max-width: 280px;
             height: 70px;
-            background: rgba(160, 160, 160, 0.9);
+            background: #B42318; /* branco sobre este vermelho: 6,5:1 (AA) */
             backdrop-filter: blur(6px);
             border: 1px solid rgba(255,255,255,0.3);
-            color: #f5f5f5;
+            color: #fff;
             border-bottom-left-radius: 50%;
             border-bottom-right-radius: 50%;
             border-top-left-radius: 0;
             border-top-right-radius: 0;
             box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.4);
             cursor: pointer;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: var(--font-ui);
             transition: all 0.4s ease;
             display: flex;
             flex-direction: column;
@@ -136,7 +143,7 @@
         }
 
         .btn-busca-ativa:hover, .btn-busca-ativa:focus {
-            background: #0056b3;
+            background: #912018;
             color: #ffffff;
             box-shadow: 0 6px 8px rgba(0,0,0,0.3);
         }
@@ -529,7 +536,7 @@
                 <!-- Primeiro Card -->
                 <div class="col-12 col-xl-6">
                     <div class="card h-100 shadow-sm border-0">
-                        <div class="card-header bg-info text-light text-uppercase fw-bold">
+                        <div class="card-header card-header-painel">
                             {% include "Escola/partials/resumos/resumos.html" %}
                         </div>
                         <div class="card-body">
@@ -540,6 +547,7 @@
                                             <th>Turmas</th>                                    
                                             <th>Matrículas (total)</th>
                                             <th>Alunos ativos</th>
+                                            <th title="Desistentes e transferidos. Os remanejados para outra turma aparecem abaixo do número.">Saíram</th>
                                             <th>Concluída</th>
                                             <th>Limite de Vagas</th>
                                             <th>Vagas disponíveis</th>
@@ -553,6 +561,7 @@
                                             <td>{{ turma.nome }} <span class="text-uppercase small text-muted">{{ turma.descritivo_turma }}</span></td>
                                             <td>{{ turma.matriculas }}</td>
                                             <td>{{ turma.ativos }}</td>
+                                            <td>{{ turma.saidas }}{% if turma.remanejados %}<div class="small text-muted">+ {{ turma.remanejados }} remanejado{{ turma.remanejados|pluralize }}</div>{% endif %}</td>
                                             <td>{% if turma.concluida %}<i class="fa-solid fa-check text-success"></i>{% endif %}</td>
                                             <td>{{ turma.quantidade_vagas }}</td>
                                             <td>{{ turma.vagas_disponiveis }}</td>
@@ -571,6 +580,7 @@
                                             <td>Total</td>
                                             <td>{{ vagas_disponiveis_total.total_matriculas }}</td>
                                             <td>{{ vagas_disponiveis_total.total_ativos }}</td>
+                                            <td>{{ vagas_disponiveis_total.total_saidas }}{% if vagas_disponiveis_total.total_remanejados %}<div class="small fw-normal">+ {{ vagas_disponiveis_total.total_remanejados }} remanejado{{ vagas_disponiveis_total.total_remanejados|pluralize }}</div>{% endif %}</td>
                                             <td>{{ total_concluidas }}</td>
                                             <td>{{ vagas_disponiveis_total.total_vagas }}</td>
                                             <td>{{ vagas_disponiveis_total.vagas_disponiveis_total }}</td>
@@ -587,7 +597,7 @@
                 <!-- Segundo Card -->
                 <div class="col-12 col-xl-6">
                     <div class="card h-100 shadow-sm border-0">
-                        <div class="card-header bg-danger-subtle text-dark text-start text-uppercase fw-bold">
+                        <div class="card-header card-header-painel text-start text-uppercase fw-bold">
                             <i class="fa-duotone fa-solid fa-chart-simple me-2"></i> Gráficos
                         </div>
                         <div class="card-body d-flex flex-column justify-content-center align-items-center">
@@ -608,7 +618,7 @@
                 <div class="d-flex align-items-center gap-2 fs-6 fw-bold">
                     <span>️</span> <span>Risco de Evasão</span>
                 </div>
-                <small class="fw-normal" style="font-size: 12px; color: #e0e0e0;">Fazer busca ativa</small>
+                <small class="fw-normal" style="font-size: 12px; color: #fff;">Fazer busca ativa</small>
             </button>
 
             <!-- Painel flutuante com transição suave -->
@@ -1076,7 +1086,7 @@
                 } else {
                     divBuscaAtiva.style.opacity = 0;
                     setTimeout(() => divBuscaAtiva.style.display = 'none', 500);
-                    btnBuscaAtiva.innerHTML = '<div class="d-flex align-items-center gap-2 fs-6 fw-bold"><span>️</span> <span>Risco de Evasão</span></div><small class="fw-normal" style="font-size: 12px; color: #e0e0e0;">Fazer busca ativa</small>';
+                    btnBuscaAtiva.innerHTML = '<div class="d-flex align-items-center gap-2 fs-6 fw-bold"><span>️</span> <span>Risco de Evasão</span></div><small class="fw-normal" style="font-size: 12px; color: #fff;">Fazer busca ativa</small>';
                 }
             }
 
