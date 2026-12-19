@@ -1696,7 +1696,14 @@
 
             if (!modalEscolaOverlay) { return; }
 
+            // Ao sair da janela (X, clique fora ou Esc) sempre volta para a tela inicial da escola.
+            // Se já estiver nela, ou se a janela não informar o destino, só a esconde.
             function fecharModalEscola() {
+                var destino = modalEscolaOverlay.getAttribute('data-url-inicio');
+                if (destino && window.location.pathname !== destino) {
+                    window.location.assign(destino);
+                    return;
+                }
                 modalEscolaOverlay.classList.add('modal-escola-fechado');
             }
 

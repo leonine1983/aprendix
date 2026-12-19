@@ -993,33 +993,7 @@
         }
     </style>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const overlay = document.getElementById('modalEscolaOverlay');
-            const btnFechar = document.getElementById('btnFecharModalEscola');
-            
-            if (overlay) {
-                // Fechar ao clicar no X
-                if (btnFechar) {
-                    btnFechar.addEventListener('click', function() {
-                        overlay.style.display = 'none';
-                    });
-                }
-                // Fechar ao clicar fora do modal (no overlay)
-                overlay.addEventListener('click', function(e) {
-                    if (e.target === overlay) {
-                        overlay.style.display = 'none';
-                    }
-                });
-                // Fechar com tecla ESC
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape' && overlay.style.display !== 'none') {
-                        overlay.style.display = 'none';
-                    }
-                });
-            }
-        });
-    </script>
+
 {% endblock main %}
 
 {% block script_footer %}
