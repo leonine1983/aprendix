@@ -100,6 +100,7 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intro.js/minified/introjs.min.css">
     <script src="https://cdn.jsdelivr.net/npm/intro.js/minified/intro.min.js"></script>
+    <link rel="stylesheet" href="{% static 'global/css/aprendix-tokens.css' %}">
 
     <style>
         /* ======================================================================
@@ -1090,11 +1091,12 @@
     </style>
 
 
+    <link rel="stylesheet" href="{% static 'global/css/aprendix-components.css' %}">
     {% block css %}{% endblock css %}
     {% block script_head %}{% endblock script_head %}
 </head>
 
-<body>
+<body class="aprendix-ds">
     <div id="landscape-warning" role="alert" aria-live="assertive">
         <img width="150px" src="{% static 'Vire.gif' %}" alt="Gire o dispositivo para a orientação paisagem">
     </div>

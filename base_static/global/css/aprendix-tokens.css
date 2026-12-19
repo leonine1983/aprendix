@@ -1,0 +1,48 @@
+/* ==========================================================================
+   APRENDIX · tokens adicionais do Design System (Etapa 07, subetapa 07.2)
+
+   Complementa os tokens "Verde Vivo" que ainda vivem no <style> de
+   base_templates/gestao_escolar/template.html (cores, raios, espaços, sombras).
+   Só acrescenta nomes novos; não redefine nenhum token existente.
+   Na 07.3 os tokens existentes passam para este arquivo.
+
+   Breakpoints (referência; var() não funciona dentro de @media):
+     sm 576px · md 768px · lg 992px · xl 1200px
+   ========================================================================== */
+:root {
+    /* Cores de apoio (contraste calculado contra #FFFFFF) */
+    --color-primary-darker: #0B6330;      /* hover/active do botão primário · 7,4:1 */
+    --color-danger-strong: #B42318;       /* botão de perigo · 6,6:1 */
+    --color-danger-strong-hover: #912018; /* 8,7:1 */
+
+    /* Foco visível (WCAG 2.4.7) */
+    --color-focus: #0F7C38;               /* 5,3:1 sobre branco */
+    --color-focus-soft: rgba(15, 124, 56, 0.28);
+    --focus-ring-width: 3px;
+    --focus-ring-offset: 2px;
+
+    /* Alvo de toque mínimo */
+    --tap-target: 44px;
+
+    /* Escala tipográfica */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+
+    /* Camadas (z-index), alinhadas à escala do Bootstrap */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-drawer: 1045;
+    --z-modal-backdrop: 1050;
+    --z-modal: 1055;
+    --z-popover: 1070;
+    --z-tooltip: 1080;
+    --z-toast: 1090;
+}

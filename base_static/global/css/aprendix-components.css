@@ -1,0 +1,116 @@
+/* ==========================================================================
+   APRENDIX · componentes compartilhados (Etapa 07, subetapa 07.2, lote 1)
+   Botões e formulários. Só vale dentro de <body class="aprendix-ds">.
+   Requer aprendix-tokens.css e os tokens da base.
+
+   Os !important do botão primário existem apenas para vencer o !important
+   que a base ainda tem em ".btn-primary"; saem quando a base for limpa (07.3).
+   Select2 e validação (.is-invalid) não são alterados neste lote.
+   ========================================================================== */
+
+/* ---------- Botões ---------- */
+.aprendix-ds .btn {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.aprendix-ds .btn:not(.btn-sm):not(.btn-lg) {
+    --bs-btn-padding-y: 0.65rem; /* altura mínima de cerca de 44 px */
+    --bs-btn-padding-x: 1rem;
+}
+
+.aprendix-ds .btn:focus { box-shadow: none; }
+
+.aprendix-ds .btn:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.aprendix-ds .btn-primary,
+.aprendix-ds .btn-aprendix {
+    background: var(--color-primary-dark) !important;
+    border: 1px solid var(--color-primary-dark) !important;
+    color: #fff !important;
+    box-shadow: none;
+}
+
+.aprendix-ds .btn-primary:hover,
+.aprendix-ds .btn-primary:active,
+.aprendix-ds .btn-aprendix:hover,
+.aprendix-ds .btn-aprendix:active {
+    background: var(--color-primary-darker) !important;
+    border-color: var(--color-primary-darker) !important;
+    filter: none;
+    transform: none;
+}
+
+.aprendix-ds .btn-outline-primary {
+    --bs-btn-color: var(--color-primary-dark);
+    --bs-btn-border-color: var(--color-primary-dark);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--color-primary-dark);
+    --bs-btn-hover-border-color: var(--color-primary-dark);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--color-primary-darker);
+    --bs-btn-active-border-color: var(--color-primary-darker);
+    --bs-btn-disabled-color: var(--color-primary-dark);
+    --bs-btn-disabled-border-color: var(--color-primary-dark);
+}
+
+.aprendix-ds .btn-danger {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--color-danger-strong);
+    --bs-btn-border-color: var(--color-danger-strong);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--color-danger-strong-hover);
+    --bs-btn-hover-border-color: var(--color-danger-strong-hover);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--color-danger-strong-hover);
+    --bs-btn-active-border-color: var(--color-danger-strong-hover);
+}
+
+/* ---------- Formulários ---------- */
+.aprendix-ds .form-label {
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--color-text);
+}
+
+.aprendix-ds input.form-control:not(.form-control-sm),
+.aprendix-ds select.form-select:not(.form-select-sm),
+.aprendix-ds textarea.form-control:not(.form-control-sm) {
+    font-family: var(--font-ui);
+    font-size: var(--text-base); /* 16 px: evita o zoom automático do iOS ao focar */
+    color: var(--color-text);
+    min-height: var(--tap-target);
+}
+
+.aprendix-ds .form-control::placeholder {
+    color: var(--color-text-secondary); /* 5,1:1; o cinza anterior não passava */
+    opacity: 1;
+}
+
+.aprendix-ds input.form-control:focus,
+.aprendix-ds select.form-select:focus,
+.aprendix-ds textarea.form-control:focus {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-focus-soft);
+}
+
+.aprendix-ds .form-control:disabled,
+.aprendix-ds .form-select:disabled {
+    background-color: var(--color-bg-alt);
+    color: var(--color-text-secondary);
+}
+
+.aprendix-ds .form-check-input:checked {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.aprendix-ds .form-check-input:focus {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-focus-soft);
+}
