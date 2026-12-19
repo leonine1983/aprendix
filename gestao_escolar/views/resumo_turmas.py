@@ -29,6 +29,8 @@ FILTROS = {
 # "Mudança de Turma" NÃO é saída: a mesma matrícula passa para a nova turma
 # (remanejado=True) e o aluno continua frequentando.
 TIPO_SAIDA = Q(tipo__nome__istartswith='desist') | Q(tipo__nome__istartswith='transfer')
+# Só informativo: aluno que mudou desta turma para outra da escola (não entra em `saidas`).
+TIPO_MUDANCA = Q(tipo__nome__istartswith='mudan')
 
 TOTAIS_ZERADOS = {
     'total_autistas': 0, 'total_masculino': 0, 'total_feminino': 0,
@@ -36,7 +38,7 @@ TOTAIS_ZERADOS = {
     'total_amarelos': 0, 'total_indigenas': 0, 'total_ndeclarados': 0,
     'total_pp': 0, 'total_p': 0, 'total_m': 0, 'total_g': 0, 'total_gg': 0,
     'total_turmas': 0, 'total_vagas': 0, 'total_matriculas': 0,
-    'total_saidas': 0, 'total_ativos': 0,
+    'total_saidas': 0, 'total_remanejados': 0, 'total_ativos': 0,
     'vagas_disponiveis_total': 0,
 }
 
@@ -61,9 +63,16 @@ def resumir_turmas(turmas):
         )
         .order_by().values('turma').annotate(n=Count('pk')).values('n')
     )
+    remanejados = (
+        Remanejamento.objects.filter(turma_anterior=OuterRef('pk'))
+        .filter(TIPO_MUDANCA)
+        .exclude(aluno__turma=OuterRef('pk'))  # voltou para esta turma: não conta
+        .order_by().values('turma_anterior').annotate(n=Count('aluno', distinct=True)).values('n')
+    )
     turmas = turmas.annotate(
         q_matriculas=Count(REL),
         q_saidas=Coalesce(Subquery(saidas, output_field=IntegerField()), 0),
+        q_remanejados=Coalesce(Subquery(remanejados, output_field=IntegerField()), 0),
         **anotacoes,
     )
 
@@ -86,8 +95,12 @@ def resumir_turmas(turmas):
         totais['total_matriculas'] += turma.q_matriculas
         ativos = turma.q_matriculas - turma.q_saidas
         totais['total_saidas'] += turma.q_saidas
+        totais['total_remanejados'] += turma.q_remanejados
         totais['total_ativos'] += ativos
-        totais['vagas_disponiveis_total'] = totais['total_vagas'] - totais['total_matriculas']
+        # Vagas livres contam só os alunos ativos. Turma acima do limite não gera número
+        # negativo (o excesso aparece na ocupação) e não "empresta" vagas a outra turma.
+        vagas_livres = max(turma.quantidade_vagas - ativos, 0)
+        totais['vagas_disponiveis_total'] += vagas_livres
         if turma.turma_concluida:
             total_concluidas += 1
 
@@ -96,9 +109,10 @@ def resumir_turmas(turmas):
             'descritivo_turma': turma.descritivo_turma,
             'matriculas': turma.q_matriculas,
             'saidas': turma.q_saidas,
+            'remanejados': turma.q_remanejados,
             'ativos': ativos,
             'quantidade_vagas': turma.quantidade_vagas,
-            'vagas_disponiveis': turma.vagas_disponiveis or turma.quantidade_vagas,
+            'vagas_disponiveis': vagas_livres,
             'ocupacao': percentual_ocupacao(ativos, turma.quantidade_vagas),
             **dados,
         })

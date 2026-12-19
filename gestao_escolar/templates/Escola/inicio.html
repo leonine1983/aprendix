@@ -540,6 +540,7 @@
                                             <th>Turmas</th>                                    
                                             <th>Matrículas (total)</th>
                                             <th>Alunos ativos</th>
+                                            <th title="Desistentes e transferidos. Os remanejados para outra turma aparecem abaixo do número.">Saíram</th>
                                             <th>Concluída</th>
                                             <th>Limite de Vagas</th>
                                             <th>Vagas disponíveis</th>
@@ -553,6 +554,7 @@
                                             <td>{{ turma.nome }} <span class="text-uppercase small text-muted">{{ turma.descritivo_turma }}</span></td>
                                             <td>{{ turma.matriculas }}</td>
                                             <td>{{ turma.ativos }}</td>
+                                            <td>{{ turma.saidas }}{% if turma.remanejados %}<div class="small text-muted">+ {{ turma.remanejados }} remanejado{{ turma.remanejados|pluralize }}</div>{% endif %}</td>
                                             <td>{% if turma.concluida %}<i class="fa-solid fa-check text-success"></i>{% endif %}</td>
                                             <td>{{ turma.quantidade_vagas }}</td>
                                             <td>{{ turma.vagas_disponiveis }}</td>
@@ -571,6 +573,7 @@
                                             <td>Total</td>
                                             <td>{{ vagas_disponiveis_total.total_matriculas }}</td>
                                             <td>{{ vagas_disponiveis_total.total_ativos }}</td>
+                                            <td>{{ vagas_disponiveis_total.total_saidas }}{% if vagas_disponiveis_total.total_remanejados %}<div class="small fw-normal">+ {{ vagas_disponiveis_total.total_remanejados }} remanejado{{ vagas_disponiveis_total.total_remanejados|pluralize }}</div>{% endif %}</td>
                                             <td>{{ total_concluidas }}</td>
                                             <td>{{ vagas_disponiveis_total.total_vagas }}</td>
                                             <td>{{ vagas_disponiveis_total.vagas_disponiveis_total }}</td>
