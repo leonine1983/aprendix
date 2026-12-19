@@ -51,19 +51,25 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 ## Ordem sugerida de implementação (cada item exige autorização)
 1. ✔ Resolver os links com problema da barra de funções (concluído em `97f927a`, 18/12/2026; "Série", "Grau/Nível Escolar" e "Tipo de Remanejamentos" ficam desativados com o selo "em breve" até a criação das telas, registrada em `PENDENCIAS.md`).
 2. ✔ CSS e estrutura da barra de funções em `inicio.html`, sem remover itens (commitado em `66456cf`, 18/12/2026; validação visual em 360 px, tablet e desktop ainda pendente).
-3. Indicadores (consultas agregadas na view, sem N+1) e tabela de turmas.
+3. ✔ Indicadores (consultas agregadas na view, sem N+1) e tabela de turmas (commitado em `a9234f4`, 18/12/2026; validação visual em 360 px, tablet e desktop pendente).
 4. CSS de impressão e botão "Imprimir".
 5. Brasão (modelo, migration, upload seguro, template).
 6. Revisão dos demais blocos de `inicio.html` (cards com cabeçalho `bg-info`, tabelas `table-bordered`, contraste) em itens separados.
 
 ## Prompt de retomada
-"Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). Os itens 1 (`97f927a`) e 2 (`66456cf`) da ordem sugerida já estão no código; a validação visual do item 2 (360 px, tablet e desktop) está pendente. Comece pelo item 3: analise a view e o template da tela inicial (`gestao_escolar/templates/Escola/inicio.html`) e a base `base_templates/gestao_escolar/template.html`, mostre o diff antes de qualquer alteração e aguarde minha autorização para commit e push. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
+"Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). Os itens 1 (`97f927a`), 2 (`66456cf`) e 3 (`a9234f4`) da ordem sugerida já estão no código; a validação visual dos itens 2 e 3 (360 px, tablet e desktop) está pendente. Comece pelo ajuste de "Vagas disponíveis" na tabela de turmas (ver decisão do item 3 abaixo), em `gestao_escolar/views/resumo_turmas.py` e `gestao_escolar/templates/Escola/inicio.html`; o item 4 (impressão) fica para depois. Mostre o diff antes de qualquer alteração e aguarde minha autorização para commit e push. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
 
 ## Histórico de execução e checkpoint relacionado
 - 18/12/2026: protótipo criado e aprovado.
 - 18/12/2026: item 1 concluído em `97f927a` (4 linhas em `Escola/inicio.html`).
-- 18/12/2026: item 2 testado em cópia local (`check` e 10 testes OK em SQLite) e commitado em `66456cf` (`Escola/inicio.html`, +49/−48). Testes não reexecutados sobre a `main` após o commit; verificação visual pendente.
+- 18/12/2026: item 2 testado em cópia local (`check` e 10 testes OK em SQLite) e commitado em `66456cf` (`Escola/inicio.html`, +49/−48). Verificação visual pendente.
+- 18/12/2026: item 3 commitado em `a9234f4` (5 arquivos: `inicio.html`, `resumos.html`, `views.py`, `views/resumo_turmas.py` e `tests_resumo_turmas.py`). Reexecutado em clone novo sobre `a9234f4` (SQLite): `check` sem erros (1 aviso do CKEditor 4); `manage.py test gestao_escolar rh`, 12 OK; `manage.py test` completo, 16 OK e 1 erro de importação de `test_db_env.py` (variáveis do PostgreSQL ausentes, pendência conhecida). Verificação visual pendente.
+
+## Decisões sobre o item 3 (18/12/2026)
+- **Vagas e ocupação valem por alunos ativos.** Aluno ativo é a matrícula sem desistência, transferência ou saída registrada em `Remanejamento`; "Mudança de Turma" não é saída. A coluna "Vagas disponíveis" ainda usa o total de matrículas e precisa passar a usar os ativos. O total de matrículas e as saídas continuam visíveis como informação (desistentes, transferidos e remanejados para outra turma).
+- **Observação em aberto:** os indicadores de pré-matrículas consideram a escola e a matrícula online ativa, mas não o ano letivo; com duas matrículas online ativas na mesma escola, os números se somam.
+- **Observação em aberto:** a decisão 4 (atalhos rápidos: Novo aluno, Nova turma, Matricular) ainda não aparece em nenhum item numerado e não existe no código.
 
 ## Estado atual e próxima ação
-- **Status:** EM DESENVOLVIMENTO (itens 1 e 2 concluídos; item 2 aguardando validação visual)
-- **Próxima ação:** validar visualmente o item 2; depois analisar o item 3 e mostrar o diff antes de qualquer commit.
+- **Status:** EM DESENVOLVIMENTO (itens 1 a 3 concluídos; itens 2 e 3 aguardando validação visual)
+- **Próxima ação:** ajustar "Vagas disponíveis" para a regra por alunos ativos, com diff antes do commit; validar visualmente os itens 2 e 3; item 4 depois.
