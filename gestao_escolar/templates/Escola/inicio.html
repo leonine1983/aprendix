@@ -107,6 +107,8 @@
             color: var(--color-text);
             border-bottom: 1px solid var(--color-border-soft);
         }
+        /* O botão do parcial resumos.html traz margem negativa inline; no cabeçalho ele fica alinhado à direita */
+        .card-header-painel #openDialog_resumos { margin: 0 !important; }
 
         /* --- ESTILOS DO BOTÃO E MODAL DE BUSCA ATIVA --- */
         .table-risco tr[data-cor="par"] { background-color: #f5b3b3ff; }
@@ -534,9 +536,10 @@
 
             <div class="row g-3">
                 <!-- Primeiro Card -->
-                <div class="col-12 col-xl-6">
+                <div class="col-12">
                     <div class="card h-100 shadow-sm border-0">
-                        <div class="card-header card-header-painel">
+                        <div class="card-header card-header-painel d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <h2 class="h6 mb-0 fw-bold text-uppercase">Turmas e alunos matriculados</h2>
                             {% include "Escola/partials/resumos/resumos.html" %}
                         </div>
                         <div class="card-body">
@@ -595,7 +598,7 @@
                 </div>
                 
                 <!-- Segundo Card -->
-                <div class="col-12 col-xl-6">
+                <div class="col-12">
                     <div class="card h-100 shadow-sm border-0">
                         <div class="card-header card-header-painel text-start text-uppercase fw-bold">
                             <i class="fa-duotone fa-solid fa-chart-simple me-2"></i> Gráficos
@@ -990,33 +993,7 @@
         }
     </style>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const overlay = document.getElementById('modalEscolaOverlay');
-            const btnFechar = document.getElementById('btnFecharModalEscola');
-            
-            if (overlay) {
-                // Fechar ao clicar no X
-                if (btnFechar) {
-                    btnFechar.addEventListener('click', function() {
-                        overlay.style.display = 'none';
-                    });
-                }
-                // Fechar ao clicar fora do modal (no overlay)
-                overlay.addEventListener('click', function(e) {
-                    if (e.target === overlay) {
-                        overlay.style.display = 'none';
-                    }
-                });
-                // Fechar com tecla ESC
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape' && overlay.style.display !== 'none') {
-                        overlay.style.display = 'none';
-                    }
-                });
-            }
-        });
-    </script>
+
 {% endblock main %}
 
 {% block script_footer %}
