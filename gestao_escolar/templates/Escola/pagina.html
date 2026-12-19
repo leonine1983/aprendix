@@ -1,0 +1,56 @@
+{% extends 'gestao_escolar/template.html' %}
+{% load static %}
+{% comment %}
+  Molde das telas que antes apareciam em janela sobre Escola/inicio.html (Etapa 11).
+  Uso: {% extends 'Escola/pagina.html' %} e preencher {% block conteudo %}.
+  O título vem de `titulo_page`, definido na view. {% block acoes %} recebe botões do cabeçalho.
+{% endcomment %}
+
+{% block title_page %}{{ titulo_page|default:"Aprendix" }} - APRENDIX{% endblock title_page %}
+
+{% block css %}
+<style>
+    .pagina-cabecalho { gap: 0.75rem; }
+    .pagina-card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border-soft);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-xs);
+    }
+    .pagina-trilha { font-size: 0.875rem; color: var(--color-text-secondary); }
+    .pagina-trilha a { color: var(--color-primary-dark); }
+</style>
+{% endblock css %}
+
+{% block main %}
+<div class="container-fluid py-3">
+    {% if messages %}
+        {% include 'Escola/partials/mensagens.html' %}
+    {% endif %}
+
+    {% if 'escola_id' in request.session %}
+    <nav class="pagina-trilha mb-2" aria-label="Você está em">
+        <a href="{% url 'Gestao_Escolar:GE_Escola_inicio' %}">Início</a>
+        <span aria-hidden="true"> › </span>
+        <span aria-current="page">{{ titulo_page }}</span>
+    </nav>
+    {% endif %}
+
+    <header class="pagina-cabecalho d-flex flex-wrap align-items-center justify-content-between mb-3">
+        <h1 class="h4 mb-0 fw-bold">{{ titulo_page }}</h1>
+        <div class="d-flex flex-wrap gap-2">
+            {% block acoes %}
+                {% if 'escola_id' in request.session %}
+                <a class="btn btn-outline-secondary" href="{% url 'Gestao_Escolar:GE_Escola_inicio' %}">
+                    <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> Voltar ao início
+                </a>
+                {% endif %}
+            {% endblock acoes %}
+        </div>
+    </header>
+
+    <div class="pagina-card p-3">
+        {% block conteudo %}{% endblock conteudo %}
+    </div>
+</div>
+{% endblock main %}
