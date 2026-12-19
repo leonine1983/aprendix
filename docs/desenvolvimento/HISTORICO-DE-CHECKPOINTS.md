@@ -30,4 +30,14 @@ Não apagar entradas antigas. Cada novo checkpoint é acrescentado ao final.
 - **Sincronização remota:** pendente (o usuário aplica o patch, commita e dá push).
 - **Próxima ação:** decisões da 07.2 e início do CSS compartilhado.
 
+## CP-004 — 19/12/2026
+- **Etapa/subetapa:** Etapa 07; 07.2 (Design System), lotes 1 e 2 enviados; validação visual pendente.
+- **Estado antes:** branch `etapa-07/redesign-ux` com só documentação (`d547aec`, `82017b5`); 07.2 aguardando 3 decisões.
+- **Estado depois:** lote 1 (`cf18cd0`): tokens novos em `aprendix-tokens.css` e CSS de botões e formulários em `aprendix-components.css`, ativado pela classe `aprendix-ds` no `<body>` da base `gestao_escolar`. Lote 2 (`bfaac09`): CSS de tabelas e alertas no mesmo arquivo, +42/−2 linhas.
+- **Resumo das alterações:** só CSS e a base `gestao_escolar`; nenhuma view, model, migration, URL ou permissão. Badges: nada a corrigir hoje. Tabelas sem `table-responsive` (cerca de 74 arquivos) ficam para a 07.4, por lote de templates.
+- **Testes e resultados:** lote 2, em cópia local antes do commit: `check` sem erros (1 aviso do CKEditor 4) e `manage.py test gestao_escolar rh`, 28 OK (SQLite). Não testado: navegador, PostgreSQL e produção.
+- **Commit/branch:** `etapa-07/redesign-ux`, commits `cf18cd0` e `bfaac09`; este registro ainda sem commit no momento da escrita.
+- **Sincronização remota:** código dos dois lotes no remoto; este registro pendente (o usuário aplica o patch, commita e dá push).
+- **Próxima ação:** validação visual dos lotes; depois 07.3.
+
 ---

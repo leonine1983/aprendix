@@ -45,3 +45,9 @@
 - **Consequências:** nada muda em models, migrations, views, URLs, APIs, permissões ou regras de validação; se uma melhoria visual exigir mudança de comportamento, a parte é interrompida e documentada antes. O item 5 antigo da Etapa 07 (brasão, com modelo e migration) fica fora do escopo visual e só segue com autorização própria.
 - **Etapa:** 07.
 
+## DT-009 — 19/12/2026 — 07.2: tokens em arquivo externo e CSS dos componentes limitado a `body.aprendix-ds`
+- **Contexto:** os 53 tokens "Verde Vivo" vivem num `<style>` da base `gestao_escolar`; CSS global afetaria cerca de 350 templates e conviveria com `!important` e blocos `<style>` existentes.
+- **Decisão:** (1) tokens novos em `base_static/global/css/aprendix-tokens.css`, só acrescentando nomes (sem redefinir os existentes); os tokens existentes migram para o arquivo na 07.3; (2) CSS dos componentes em `aprendix-components.css`, sempre sob `body.aprendix-ds`, ativado primeiro só na base do `gestao_escolar`; (3) entrega em lotes pequenos: lote 1 botões e formulários, lote 2 tabelas e alertas.
+- **Alternativas:** tokens dentro do `<style>` da base; CSS global sem escopo; os cinco componentes num só commit.
+- **Consequências:** o escopo permite desligar tudo removendo a classe do `<body>`; arquivos estáticos novos exigem `collectstatic` no deploy; o cabeçalho das tabelas muda em todas as telas da base (de branco para verde claro), exceto `table-dark` e `table-light`.
+- **Etapa:** 07 (07.2).
