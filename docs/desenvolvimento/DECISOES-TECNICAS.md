@@ -37,3 +37,11 @@
 - **Decisão:** adotar a barra de funções, os indicadores, o espaço do brasão e a impressão descritos em `etapas/ETAPA-07.md`, reutilizando os tokens do `template.html` da gestão escolar.
 - **Justificativa:** protótipo aprovado pelo usuário em 18/12/2026. Implementação incremental, com diff mostrado antes de cada commit.
 - **Etapa:** 07.
+
+## DT-008 — 19/12/2026 — Redesign de UX/UI como novo escopo da Etapa 07; janelas em tela quase cheia
+- **Contexto:** o usuário entregou uma missão de redesign completo de UX/UI (design system, estrutura global, modais, formulários, tabelas, responsividade e acessibilidade, WCAG 2.2 AA), exclusivamente visual. Em 19/12/2026 foi registrada e revertida uma proposta anterior de migrar as telas de janelas para páginas com `{% extends %}` (piloto desfeito nos commits `822f5a6` e `8d5e4a2`; a numeração DT-007 ficou só no histórico do Git).
+- **Decisão:** (1) a missão passa a ser o escopo da Etapa 07, em sete subetapas (07.1 a 07.7); (2) as telas continuam como janelas sobre `Escola/inicio.html`, mas em tela quase cheia (`100vw` e `100dvh`, tela cheia no celular, cabeçalho e rodapé fixos, rolagem interna); formulários simples e confirmações curtas ficam compactos; processos extensos podem virar página completa só com aprovação caso a caso; (3) o trabalho segue em branch própria `etapa-07/redesign-ux`, a partir da `main` depois do PR da branch `etapa-07/item-3-e-6`; (4) começa só por `gestao_escolar`, e cada módulo seguinte exige novo OK; (5) evolui-se o "Verde Vivo" existente (tokens da base), sem criar identidade do zero.
+- **Alternativas:** telas como páginas (rejeitada e revertida em 19/12/2026); manter o visual e só ajustar o CSS (insuficiente para a missão).
+- **Consequências:** nada muda em models, migrations, views, URLs, APIs, permissões ou regras de validação; se uma melhoria visual exigir mudança de comportamento, a parte é interrompida e documentada antes. O item 5 antigo da Etapa 07 (brasão, com modelo e migration) fica fora do escopo visual e só segue com autorização própria.
+- **Etapa:** 07.
+

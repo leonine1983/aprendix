@@ -7,16 +7,19 @@ Melhorar responsividade e acessibilidade de menus, formulários, tabelas, cards 
 Ajustes incrementais em componentes compartilhados, retrato e paisagem em celular, tablet e computador.
 
 ## Itens excluídos
-Reformulação visual abrangente sem aprovação.
+Mudanças em models, migrations, banco, views e regras de negócio, URLs, APIs, permissões, integrações e regras de validação. A reformulação visual abrangente foi aprovada em 19/12/2026 (DT-008), mas só como apresentação.
 
 ## Pré-requisitos
 Etapas 05 e 06 (previstas no plano). O usuário escolheu iniciar pela Etapa 07; ver DT-005.
 
-## Subetapas
-- 07.1 Inventário de componentes e problemas
-- 07.2 Menus e navegação
-- 07.3 Formulários e tabelas
-- 07.4 Acessibilidade
+## Subetapas (redefinidas em 19/12/2026, DT-008)
+- 07.1 Diagnóstico visual — ✔ feito em 19/12/2026 (resultado abaixo; aprovação do plano em 19/12/2026).
+- 07.2 Design System: tokens completos (breakpoints 576/768/992/1200, z-index, anel de foco, escala tipográfica) e CSS compartilhado de componentes (botões, formulários, tabelas, badges, alertas), reestilizando as classes do Bootstrap pelos tokens.
+- 07.3 Estrutura global: cabeçalho de página com breadcrumbs, rodapé, e as demais bases importando os mesmos tokens.
+- 07.4 Componentes: janelas em tela quase cheia, confirmação acessível no lugar de `confirm()`, formulários (`as_p`), tabelas responsivas, alertas e toasts.
+- 07.5 Templates em lotes com um commit por lote: `gestao_escolar` (inclui a tela inicial, itens 1 a 6 abaixo), depois `rh`, `admin_acessos`, professor e aluno, merenda, merendeiras e atividades pedagógicas, cada módulo só com novo OK.
+- 07.6 Responsividade (320 a 1280 px) e acessibilidade (teclado, foco, ARIA).
+- 07.7 Validação final.
 
 ## Entregáveis
 Componentes revisados e lista de melhorias aprovadas.
@@ -34,6 +37,17 @@ Verificação visual em larguras de celular, tablet e desktop; testes de regress
 
 ## Riscos e dependências
 Quebrar telas dependentes de CSS compartilhado.
+
+## Diagnóstico visual (07.1, 19/12/2026)
+Leitura do repositório (branch `etapa-07/item-3-e-6`, `6cab65d`); contagens aproximadas, porque o script pulou cerca de 8 arquivos com espaço no nome.
+- **Arquitetura:** cerca de 350 templates em 9 módulos e 9 bases diferentes. Em `gestao_escolar`, 25 de 167 templates têm `<html>` próprio; em `admin_acessos`, 7 de 8.
+- **Já existente:** o "Design System v2 Verde Vivo" (53 tokens) vive num `<style>` dentro de `base_templates/gestao_escolar/template.html`; os outros módulos não o recebem. Cabeçalho `app-header` e menu `app-sidebar` (gaveta no celular, rótulos ARIA) já existem.
+- **CSS:** 270 blocos `<style>`, 711 `style=""` inline, 1.203 `!important`, cerca de 2.681 cores hexadecimais fixas. Breakpoints dispersos (768, 480, 640, 1024, 600, 576, 992, 800, 769, 767).
+- **Bibliotecas:** CSS do Bootstrap 5.3.0-alpha3 com JS 5.1.3; jQuery em mais de uma cópia mais jQuery UI; três famílias de ícones (Font Awesome 775 usos, Bootstrap Icons 240, Material Symbols 16).
+- **Janelas e modais:** 69 telas dentro de `inicio.html` (`conteudo_page`) com overlay próprio; botão "Sair" no rodapé de cada janela, ao lado de "Fechar janela"; 48 modais Bootstrap, 6 em tela cheia, nenhum com rolagem interna, 7 com `aria-modal`.
+- **Formulários e tabelas:** 193 formulários, 22 com `{{ form.as_p }}`; 123 tabelas, 38 com `table-responsive`.
+- **Acessibilidade:** 98 `href="#"`, 113 `onclick` inline, 16 `confirm()` e 18 `alert()`, 92 `outline` removidos contra 21 `:focus-visible`, 4 usos de `prefers-reduced-motion`, 11 imagens sem `alt`.
+- **Outros:** a base traz dados estruturados com nota de avaliação e contas de rede social fictícias; `atividadesPedagogicas.html` tem cerca de 30 MB; `base_templates/Geral_RH/bootstrap/` guarda páginas de exemplo do Bootstrap aparentemente sem uso. Cada um desses itens só muda com aprovação própria.
 
 ## Decisões aprovadas em 18/12/2026
 Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas de design no projeto do Claude (link privado, fora do repositório). Mostra "antes" (aproximação do código atual), "depois: computador" e "depois: celular". Dados do protótipo são fictícios.
@@ -53,7 +67,7 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 2. ✔ CSS e estrutura da barra de funções em `inicio.html`, sem remover itens (commitado em `66456cf`, 18/12/2026; validação visual em 360 px, tablet e desktop ainda pendente).
 3. ✔ Indicadores (consultas agregadas na view, sem N+1) e tabela de turmas (commitado em `a9234f4`, 18/12/2026; validação visual em 360 px, tablet e desktop pendente).
 4. CSS de impressão e botão "Imprimir".
-5. Brasão (modelo, migration, upload seguro, template).
+5. Brasão (modelo, migration, upload seguro, template). **Fora do escopo visual da DT-008:** altera modelo e migration, então só segue com autorização própria.
 6. Revisão dos demais blocos de `inicio.html` (cards com cabeçalho `bg-info`, tabelas `table-bordered`, contraste) em itens separados.
    - 6a/6b ✔ (commit `15c3fce`, 19/12/2026): cabeçalhos dos dois cards com a classe `card-header-painel` (tokens da base, contraste 14,9:1) e botão "Risco de Evasão" em vermelho `#B42318` com texto branco (6,6:1; hover `#912018`), fonte `var(--font-ui)`. Só CSS e classes; rotas e lógica intactas.
    - 6c pendente: cores fixas das linhas da tabela de busca ativa (`.table-risco`, `#f5b3b3`/`#e0e0e0`/`#d0d0d0`) e `table-bordered`, para tokens.
@@ -63,6 +77,7 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 "Projeto Aprendix (Django, repositório leonine1983/aprendix, branch main). Leia `CLAUDE.md`, `PENDENCIAS.md` e `docs/desenvolvimento/*`. Estamos na Etapa 07: o protótipo da tela inicial da escola foi aprovado (decisões acima). Os itens 1 (`97f927a`), 2 (`66456cf`) e 3 (`a9234f4`) estão na `main`. Na branch `etapa-07/item-3-e-6` (pendente de PR e merge) estão também: contagem de profissionais por encaminhamento e decreto (`bf48ac5`, `gestao_escolar/views/profissionais.py`), vagas e ocupação por alunos ativos com a coluna "Saíram" (`3463fcf`) e o item 6a/6b, contraste (`15c3fce`). A validação visual dos itens 2, 3 e 6 (360 px, tablet e desktop) está pendente. Escolha com o usuário o próximo passo entre: 6c (tabelas da busca ativa para tokens), 6d (`<style>` final de `.modal-escola-overlay`), item 4 (impressão; depende de `css/media_print.css`, que retorna 404, ver `PENDENCIAS.md`) e item 5 (brasão, escopo a detalhar). A decisão 4 (atalhos rápidos) ainda não tem item numerado. Mostre o diff antes de qualquer alteração e aguarde minha autorização para commit e push. O deploy só ocorre depois da aprovação dos layouts. Não registre segredos ou falhas abertas no repositório público."
 
 ## Histórico de execução e checkpoint relacionado
+- 19/12/2026: diagnóstico visual (07.1) apresentado e plano aprovado pelo usuário, com as cinco premissas da DT-008. Nenhuma alteração de código. Próximo passo: o usuário abre e mescla o PR da branch `etapa-07/item-3-e-6`; depois, branch `etapa-07/redesign-ux` a partir da `main` e início da 07.2.
 - 18/12/2026: protótipo criado e aprovado.
 - 18/12/2026: item 1 concluído em `97f927a` (4 linhas em `Escola/inicio.html`).
 - 18/12/2026: item 2 testado em cópia local (`check` e 10 testes OK em SQLite) e commitado em `66456cf` (`Escola/inicio.html`, +49/−48). Verificação visual pendente.
@@ -77,5 +92,5 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 - 19/12/2026: na branch `etapa-07/item-3-e-6`, testes `manage.py test gestao_escolar rh` com 26 OK (SQLite) em `bf48ac5`, `3463fcf` e `15c3fce`; mutações nos testes de profissionais e vagas foram detectadas. Não testado: PostgreSQL, produção e navegador.
 
 ## Estado atual e próxima ação
-- **Status:** EM DESENVOLVIMENTO (itens 1 a 3 e 6a/6b concluídos; itens 2, 3 e 6 aguardando validação visual)
-- **Próxima ação:** o usuário valida visualmente e abre PR da branch `etapa-07/item-3-e-6`; depois escolher entre 6c, 6d, item 4 e item 5, sempre com diff antes do commit.
+- **Status:** EM DESENVOLVIMENTO (diagnóstico 07.1 feito e plano aprovado; itens 1 a 3 e 6a/6b da tela inicial concluídos; validação visual dos itens 2, 3 e 6 pendente).
+- **Próxima ação:** o usuário mescla o PR da branch `etapa-07/item-3-e-6` (5 commits ainda sem PR, o último é `6cab65d`). Depois, nova branch `etapa-07/redesign-ux` e 07.2 (Design System), com diff antes de cada commit e autorização para commit e push. Os itens 4, 6c e 6d antigos passam a ser tratados dentro da 07.4 e da 07.5.
