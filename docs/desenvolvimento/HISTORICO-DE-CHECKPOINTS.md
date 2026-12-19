@@ -19,3 +19,15 @@ Não apagar entradas antigas. Cada novo checkpoint é acrescentado ao final.
 - **Commit/branch:** `main`; este registro ainda sem commit.
 - **Sincronização remota:** pendente.
 - **Próxima ação:** revisão do relatório e aprovação do escopo de correção.
+
+## CP-003 — 19/12/2026
+- **Etapa/subetapa:** Etapa 07; 07.1 (diagnóstico) feita; itens 1 a 3 e 6a/6b da tela inicial concluídos; 07.2 em análise.
+- **Estado antes:** `main` em `7e09d75`, com 5 commits da branch `etapa-07/item-3-e-6` ainda sem PR; documentos desatualizados em relação ao código.
+- **Estado depois:** PR #2 mesclado (`cda998c`); branch `etapa-07/redesign-ux` com a DT-008 (`d547aec`); checkpoint e histórico sincronizados.
+- **Resumo das alterações:** apenas documentação neste registro. Código da etapa: `97f927a`, `66456cf`, `a9234f4`, `bf48ac5`, `3463fcf`, `15c3fce`, `35ffddf`, `6cab65d`.
+- **Testes e resultados:** `manage.py test gestao_escolar rh`, 26 OK (SQLite) sobre `bf48ac5`, `3463fcf` e `15c3fce`; suíte completa com 1 erro conhecido em `test_db_env.py` (variáveis do PostgreSQL). Não testado: PostgreSQL, produção e navegador.
+- **Commit/branch:** branch `etapa-07/redesign-ux`; este registro ainda sem commit no momento da escrita.
+- **Sincronização remota:** pendente (o usuário aplica o patch, commita e dá push).
+- **Próxima ação:** decisões da 07.2 e início do CSS compartilhado.
+
+---
