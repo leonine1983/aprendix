@@ -78,4 +78,4 @@ Protótipo "Aprendix: protótipo da tela inicial (Etapa 07)", feito como canvas 
 
 ## Estado atual e próxima ação
 - **Status:** EM DESENVOLVIMENTO (itens 1 a 3 e 6a/6b concluídos; itens 2, 3 e 6 aguardando validação visual)
-- **Próxima ação:** o usuário valida visualmente e abre PR da branch `etapa-07/item-3-e-6`; depois escolher entre 6c, 6d, item 4 e item 5, sempre com diff antes do commit.
+- **Próxima ação:** o usuário valida visualmente e abre PR da branch `etapa-07/item-3-e-6`. Os itens 4, 5, 6c e 6d ficam **em pausa** desde 19/12/2026 até o piloto da Etapa 11 (telas como páginas) ser decidido, porque todos mexem em `inicio.html`; atalhos rápidos (decisão 4) também aguardam.

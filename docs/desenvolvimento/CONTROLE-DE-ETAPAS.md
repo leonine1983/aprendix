@@ -1,7 +1,7 @@
 # Controle de Etapas
 
 Estados permitidos: `NÃO INICIADA`, `EM PLANEJAMENTO`, `EM DESENVOLVIMENTO`, `EM TESTES`, `BLOQUEADA`, `CONCLUÍDA`.
-Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 18/12/2026.
+Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 19/12/2026.
 
 | Etapa | Nome | Status | Subetapas | Dependências | Checkpoint/Commit |
 |---|---|---|---|---|---|
@@ -15,6 +15,7 @@ Detalhes de cada etapa em `etapas/ETAPA-XX.md`. Atualizado em 18/12/2026.
 | 08 | Cobertura de testes dos módulos | NÃO INICIADA | 08.1–08.3 | 04, 05 | — |
 | 09 | Qualidade de código e dependências | NÃO INICIADA | 09.1–09.3 | 08 | — |
 | 10 | Consolidação, deploy e relatório final | NÃO INICIADA | 10.1–10.3 | 01–09 | — |
+| 11 | Telas como páginas (base e extends) | EM PLANEJAMENTO | 11.1 piloto em diff; 11.2–11.3 | aprovação de 19/12/2026 (DT-007) | — |
 
 ## Etapa 01 — Base documental e baseline de testes
 - **Objetivo:** criar a estrutura de continuidade e registrar o baseline real.
@@ -32,6 +33,9 @@ Correções de configuração aplicadas e testadas em SQLite; falta validar a im
 
 ## Etapa 07
 Protótipo da tela inicial da escola aprovado. Item 1 (links da barra de funções) concluído em `97f927a`; item 2 (barra de funções) commitado em `66456cf` e item 3 (indicadores e tabela de turmas) em `a9234f4`, ambos com validação visual em 360 px, tablet e desktop ainda pendente. Próximo: ajuste de "Vagas disponíveis" para a regra por alunos ativos (decidida em 18/12/2026), com diff antes do commit; depois o item 4 (impressão). Ver `etapas/ETAPA-07.md` e DT-005/DT-006.
+
+## Etapa 11
+Criada em 19/12/2026 a pedido do usuário: as telas que hoje aparecem como janelas sobre `Escola/inicio.html` passam a páginas que estendem um template base. Piloto: "Nome das Escolas" e "Ano Letivo". Pausa os itens restantes da Etapa 07 (4, 5, 6c e 6d). Ver `etapas/ETAPA-11.md` e DT-007.
 
 ## Etapas 04 a 06 e 08 a 10
 Todas `NÃO INICIADA`. Escopo, subetapas, critérios e riscos em `etapas/ETAPA-04.md` a `ETAPA-10.md` (exceto a 07). Nenhuma foi executada.
