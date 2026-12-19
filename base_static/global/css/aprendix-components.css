@@ -1,6 +1,6 @@
 /* ==========================================================================
-   APRENDIX · componentes compartilhados (Etapa 07, subetapa 07.2, lote 1)
-   Botões e formulários. Só vale dentro de <body class="aprendix-ds">.
+   APRENDIX · componentes compartilhados (Etapa 07, subetapa 07.2)
+   Lote 1: botões e formulários. Lote 2: tabelas e alertas. Só vale dentro de <body class="aprendix-ds">.
    Requer aprendix-tokens.css e os tokens da base.
 
    Os !important do botão primário existem apenas para vencer o !important
@@ -113,4 +113,44 @@
 .aprendix-ds .form-check-input:focus {
     border-color: var(--color-focus);
     box-shadow: 0 0 0 var(--focus-ring-width) var(--color-focus-soft);
+}
+
+/* ---------- Tabelas (lote 2) ---------- */
+.aprendix-ds .table {
+    --bs-table-striped-bg: var(--color-bg-alt);
+    --bs-table-hover-bg: var(--color-hover);
+    --bs-table-border-color: var(--color-border-soft);
+    color: var(--color-text);
+}
+
+/* Cabeçalho padrão. Não altera tabelas que já escolhem .table-dark ou .table-light. */
+.aprendix-ds .table:not(.table-dark):not(.table-light) > thead:not(.table-dark):not(.table-light) > tr > th {
+    background-color: var(--color-bg-alt);
+    color: var(--color-text);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-border);
+}
+
+@media (max-width: 575.98px) {
+    /* No celular o espaçamento horizontal da base (0,9 rem) desperdiça largura. */
+    .aprendix-ds .table > :not(caption) > * > * {
+        padding: 0.6rem 0.6rem;
+    }
+}
+
+/* ---------- Alertas (lote 2) ---------- */
+.aprendix-ds .alert {
+    font-family: var(--font-ui);
+    border-radius: var(--radius-md);
+}
+
+.aprendix-ds .alert-link { font-weight: 600; }
+
+/* Link dentro do alerta não pode depender só da cor (WCAG 1.4.1). */
+.aprendix-ds .alert a:not(.btn) { text-decoration: underline; }
+
+.aprendix-ds .btn-close:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+    box-shadow: none;
 }
